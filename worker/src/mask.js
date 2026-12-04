@@ -155,6 +155,20 @@ const kontextPrompt = (storyKey, role) => {
     "Keep the pose, size, clothes, expression and everything else in the first image exactly the same, in the first image's painting style. " + KEEP_FACE + " No text.";
 };
 
+// Safeguard: sometimes the painter hands back the person's whole portrait (full figure on a plain white
+// background) instead of repainting the box, which looks like a sticker on the page. Share of near-white,
+// grey-free pixels; a box that is much whiter than the cut it came from was pasted, not painted.
+export function whiteShare(rgba, w, h) {
+  let n = 0, all = 0;
+  for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2) {
+    const i = (y * w + x) * 4, r = rgba[i], g = rgba[i + 1], b = rgba[i + 2];
+    all++; if (Math.min(r, g, b) > 232 && Math.max(r, g, b) - Math.min(r, g, b) < 18) n++;
+  }
+  return all ? n / all : 0;
+}
+export const looksPasted = (cropShare, boxShare) => boxShare > 0.2 && boxShare - cropShare > 0.12;
+const PASTE_RETRIES = 2;
+
 // Repaint one character's box on `page` (JPEG bytes) and blend it back. Returns the new page (JPEG bytes).
 const cut = (env, page, rect) => out(env.IMAGES.input(stream(page)).transform({ trim: { left: rect.left, top: rect.top, width: rect.width, height: rect.height } }), "image/jpeg", 95);
 
@@ -168,6 +182,9 @@ async function repaintBox(env, deps, key, role, page, rect, W, H, portrait, ref,
   const fit = bytes => out(env.IMAGES.input(stream(bytes)).transform({ width: rect.width, height: rect.height, fit: "cover" }), "image/jpeg", 95);
   let best = null, engine = "gemini";
   const skipped = [], notes = [];
+  const shareOf = bytes => { const d = decodeJpeg(bytes, { useTArray: true, formatAsRGBA: true, maxMemoryUsageInMB: 256 }); return whiteShare(d.data, d.width, d.height); };
+  const cropShare = shareOf(crop);
+  let pasted = 0;
   for (let t = 0; t < tries; t++) {
     let drawn;
     if (o.painter === "kontext") {
@@ -177,6 +194,13 @@ async function repaintBox(env, deps, key, role, page, rect, W, H, portrait, ref,
     if (!drawn) drawn = await deps.drawStory(env, face ? images.concat([face]) : images, cropPrompt(key, role, !!ref, pose && pose.pose) + (face ? " The last image is a close-up of the same real person's face: copy their face from it." : ""), rect.ratio, "2K");
     engine = drawn.engine; skipped.push(...(drawn.skipped || []));
     let fitted = await fit(drawn.bytes);
+    const share = shareOf(fitted);
+    if (looksPasted(cropShare, share)) {
+      notes.push("pasted figure caught (" + Math.round(share * 100) + "% white), repainting");
+      if (pasted++ < PASTE_RETRIES) { t--; continue; }
+      if (deps.touch) await deps.touch();
+      continue;  // still pasted: this try doesn't count, and the box keeps our example character rather than a sticker
+    }
     // Option 2: the face and hair from their portrait, put on by a face-swap model, so they're the same on every page.
     if (o.swap) {
       try { fitted = await fit(await faceSwap(env, source, { bytes: fitted })); }
@@ -191,6 +215,7 @@ async function repaintBox(env, deps, key, role, page, rect, W, H, portrait, ref,
     }
     if (!best || (score ?? -1) > (best.score ?? -1)) best = { fitted, score };
   }
+  if (!best) return { page, engine, skipped, score: null, notes, pasted: true };
   const img = decodeJpeg(best.fitted, { useTArray: true, formatAsRGBA: true, maxMemoryUsageInMB: 256 });
   if (img.width !== rect.width || img.height !== rect.height) throw new Error("repainted box came back " + img.width + "x" + img.height);
   const f = Math.max(12, Math.round(Math.min(rect.width, rect.height) * 0.08));
@@ -230,9 +255,9 @@ export async function paintMask(env, id, key, story, n, deps, note) {
     const rects = Object.fromEntries(cast.map(r => [r, rectFor(found[r], W, H)]));
     const example = await deps.storybookArt(env, key, "s" + n);
     let todo = cast.slice(), rounds = 0;
-    const scores = {}, rnotes = [], poses = {};
+    const scores = {}, rnotes = [], poses = {}, pastedRoles = [];
     for (;;) {
-      rounds++;
+      rounds++; pastedRoles.length = 0;
       for (const role of todo) {
         const face = opt.face ? await closeUp(env, deps, id, key, role, portraits[role]) : null;
         const pose = opt.sheet ? await sheetPose(env, Object.assign({}, deps, { touch }), id, key, role, n, portraits[role]) : null;
@@ -241,10 +266,13 @@ export async function paintMask(env, id, key, story, n, deps, note) {
         page = r.page; engines.add(r.engine); skipped.push(...r.skipped); await touch();
         if (r.score != null) scores[role] = Math.round(r.score * 1000) / 1000;
         rnotes.push(...r.notes.map(x => role + ": " + x));
+        if (r.pasted) pastedRoles.push(role);
       }
       try {
         check = judge(await deps.checkPicture(env, [{ bytes: page, type: "image/jpeg" }, example].concat(cast.map(r => portraits[r])), checkPrompt(key, cast)), cast);
       } catch (e) { check = { ok: null, notes: "check failed: " + String(e.message || e).slice(0, 120) }; break; }
+      // Someone whose box kept coming back pasted still shows our example character: that's a fail, whatever the check said.
+      if (pastedRoles.length) check = Object.assign(check, { ok: false, fails: [...new Set((check.fails || []).concat(pastedRoles))], notes: ((check.notes || "") + " pasted figure: " + pastedRoles.join(", ")).trim() });
       if (check.ok || rounds >= rounds_max) break;
       // Everyone the check didn't like is repainted again (a size problem can only come from the box: all of them).
       todo = check.fails.length ? cast.filter(r => check.fails.includes(r)) : cast.slice();
@@ -252,6 +280,8 @@ export async function paintMask(env, id, key, story, n, deps, note) {
     if (check.ok) for (const role of cast) if (!refs[role])
       await env.BUCKET.put("toon/" + id + "/ref-" + role + ".jpg", await cut(env, page, rects[role]), { httpMetadata: { contentType: "image/jpeg" } });
     if (opt.swap || opt.tries > 1 || opt.face || opt.painter || opt.sheet) check = Object.assign(check, { sheet: opt.sheet ? poses : false, face: !!opt.face, painter: opt.painter || "gemini", swap: !!opt.swap, tries: opt.tries || 1, scores, replicate: rnotes.slice(0, 6) });
+    const caught = rnotes.filter(x => /pasted figure caught/.test(x));
+    if (caught.length) check = Object.assign(check, { pasteCaught: caught.slice(0, 6) });
     check = Object.assign(check, { rounds, boxes: Object.fromEntries(cast.map(r => [r, rects[r]])) });
   }
   if (note) {
