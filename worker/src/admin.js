@@ -6,6 +6,7 @@
 //   GET  /api/admin/books/<id>                   one book in detail
 //   GET  /api/admin/books/<id>/img/<slot>        a picture (screen copy when there is one)
 //   POST /api/admin/books/<id>/repaint           { slot, note }: paint one storybook page again now
+//   POST /api/admin/books/<id>/repaint-all       paint every page again with the current method (in the background)
 //   POST /api/admin/drafts/<id>/release          (index.js) release a held book
 //
 // Every /api/admin call needs "Authorization: Bearer <ADMIN_TOKEN>". The page keeps the key in the tab
@@ -13,7 +14,7 @@
 
 import { STORIES } from "./stories.js";
 import { productFor } from "./printing.js";
-import { storyOf, repaintPage, PRINT_AFTER_DAYS } from "./painting.js";
+import { storyOf, repaintPage, repaintBook, PRINT_AFTER_DAYS } from "./painting.js";
 
 const DAY = 86400000, PAID = "paid/";
 
@@ -98,7 +99,7 @@ export async function adminRoute(env, req, path, deps) {
     books.sort((x, y) => (y.paidAt || 0) - (x.paidAt || 0));
     return json({ books });
   }
-  const b = /^\/api\/admin\/books\/([a-z0-9]{20})(\/img\/(s\d{1,2}|c-[a-z]{2,12})|\/repaint)?$/.exec(path);
+  const b = /^\/api\/admin\/books\/([a-z0-9]{20})(\/img\/(s\d{1,2}|c-[a-z]{2,12})|\/repaint|\/repaint-all)?$/.exec(path);
   if (!b) return err(404, "Not found");
   const meta = await getMeta(env, b[1]);
   if (!meta || !meta.paid) return err(404, "Not found");
@@ -113,6 +114,11 @@ export async function adminRoute(env, req, path, deps) {
     const body = await req.json().catch(() => ({}));
     const r = await repaintPage(env, meta, String(body.slot || ""), body.note, deps);
     return json(Object.assign(r, { book: detail(env, await getMeta(env, meta.id)) }), r.ok ? 200 : 502);
+  }
+  if (b[2] === "/repaint-all" && m === "POST") {
+    if (meta.approvedAt) return err(409, "This book is approved already; it may be at the printer.");
+    const r = await repaintBook(env, meta, deps.updateMeta);
+    return json(Object.assign(r, { book: detail(env, await getMeta(env, meta.id)) }), r.ok ? 200 : 409);
   }
   return err(405, "Not allowed");
 }
@@ -161,7 +167,7 @@ function drawBook(b){var mail="mailto:"+encodeURIComponent(b.email)+"?subject="+
   var facts=[["Order",b.order],["Status",b.stage.text],["Customer",b.email],["Book",b.title+(b.copies>1?" × "+b.copies:"")],["Paid",day(b.paidAt)],["Pages ready",day(b.readyAt)],["Prints on its own",b.printOn?day(b.printOn):"–"],["Posting to",b.ship?[b.ship.name,b.ship.city,b.ship.country].filter(Boolean).join(", "):"–"]];
   if(b.print)facts.push(["Printer",b.print.status+(b.print.jobId?" (Lulu "+b.print.jobId+")":"")+(b.print.error?" · "+b.print.error:"")]);
   if(b.lastError)facts.push(["Last painting error",b.lastError]);
-  var h='<div class="bar"><button id="bk">← All orders</button>'+(b.shopifyUrl?'<a class="btn" target="_blank" rel="noopener" href="'+esc(b.shopifyUrl)+'">Shopify order</a>':"")+(b.proofUrl?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(b.proofUrl)+'">Family\\'s proof page</a>':"")+(b.email?'<a class="btn" href="'+esc(mail)+'">Email the family</a>':"")+(b.held?'<button id="rl" class="primary">Release hold (four days start again)</button>':"")+'<span class="muted">'+esc(msg)+'</span></div>'+
+  var h='<div class="bar"><button id="bk">← All orders</button>'+(b.shopifyUrl?'<a class="btn" target="_blank" rel="noopener" href="'+esc(b.shopifyUrl)+'">Shopify order</a>':"")+(b.proofUrl?'<a class="btn" target="_blank" rel="noopener noreferrer" href="'+esc(b.proofUrl)+'">Family\\'s proof page</a>':"")+(b.email?'<a class="btn" href="'+esc(mail)+'">Email the family</a>':"")+(b.held?'<button id="rl" class="primary">Release hold (four days start again)</button>':"")+(b.approvedAt?"":'<button id="ra">Repaint whole book (new method)</button>')+'<span class="muted">'+esc(msg)+'</span></div>'+
   '<div class="facts">'+facts.map(function(f){return '<div><b>'+esc(f[0])+'</b>'+esc(f[1]||"–")+'</div>'}).join("")+'</div>'+
   (b.bookReport?'<p class="report"><b>Report about the whole book:</b> '+esc(b.bookReport.note)+'</p>':"")+
   '<div class="grid">'+b.pages.map(function(p){return '<div class="page" data-slot="'+p.slot+'"><div class="bar" style="margin:0;justify-content:space-between"><b>Pages '+esc(p.pages)+'</b><span class="muted">'+esc((p.size||"not drawn")+(p.engine?" · "+p.engine:""))+(p.busy?" · painting now":"")+'</span></div>'+
@@ -171,6 +177,7 @@ function drawBook(b){var mail="mailto:"+encodeURIComponent(b.email)+"?subject="+
     (b.approvedAt?"":'<textarea rows="2" maxlength="300" placeholder="Note for the painter (optional), e.g. Grandma should be inside" data-note="'+p.slot+'"></textarea><div><button data-repaint="'+p.slot+'">Paint this page again</button></div>')+'</div>'}).join("")+'</div>';
   app.innerHTML=h;document.getElementById("bk").onclick=function(){msg="";list()};
   var rl=document.getElementById("rl");if(rl)rl.onclick=function(){rl.disabled=true;api("POST","/api/admin/drafts/"+b.id+"/release").then(function(){msg="Hold released.";show(b.id)},function(e){msg=e.message;show(b.id)})};
+  var ra=document.getElementById("ra");if(ra)ra.onclick=function(){ra.disabled=true;api("POST","/api/admin/books/"+b.id+"/repaint-all").then(function(j){msg=j.ok?"Repainting all "+j.pages+" pages in the background (about one every 10 minutes). The old pages are kept.":"Couldn't start: "+(j.error||"");drawBook(j.book)},function(e){msg=e.message;show(b.id)})};
   b.pages.forEach(function(p){if(p.drawn)img(b.id,p.slot).then(function(u){var el=app.querySelector('[data-img="'+p.slot+'"]');if(el&&u)el.src=u})})}
 app.addEventListener("click",function(e){var r=e.target.closest("tr.row");if(r){msg="";return show(r.getAttribute("data-id"))}
   var rp=e.target.closest("[data-repaint]");if(rp){var slot=rp.getAttribute("data-repaint"),note=(app.querySelector('[data-note="'+slot+'"]')||{}).value||"";rp.disabled=true;rp.textContent="Painting… (about a minute)";
