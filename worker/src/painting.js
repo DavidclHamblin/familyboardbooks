@@ -37,7 +37,7 @@ export async function startPainting(env, id, order, updateMeta) {
   await updateMeta(env, id, m => {
     if (link && /^https:\/\/[^\s"<>]+\/proof\.html\?d=[a-z0-9]{20}#[A-Za-z0-9_-]+$/.test(String(link.value))) m.proofUrl = String(link.value);
     // PAINT_METHOD "swap" (swap.js) or "mask" (mask.js) paints new books one family member at a time, with a check.
-    m.paint = m.paint || Object.assign({ queuedAt: Date.now() }, /^(swap|mask)$/.test(env.PAINT_METHOD || "") ? { method: env.PAINT_METHOD } : {});
+    m.paint = m.paint || Object.assign({ queuedAt: Date.now() }, paintMethod(env));
   });
   await env.BUCKET.put(PAINT + id, String(Date.now()));
 }
@@ -343,6 +343,36 @@ export async function repaintPage(env, meta, slot, note, deps) {
   if (r === "ok") await redrawn(env, meta.id, slot, deps.updateMeta);
   const after = await deps.getMeta(env, meta.id);
   return { ok: r === "ok", result: r, error: r === "ok" ? null : (after.paint && after.paint.lastError) || r };
+}
+
+// The painting method for paid books, from wrangler.toml: PAINT_METHOD "mask" or "swap", and PAINT_FACE "1" to give
+// the mask painter a close-up of each face as well as the whole portrait (chosen by David on 10 Dec 2026).
+export function paintMethod(env) {
+  const method = env.PAINT_METHOD || "";
+  if (!/^(swap|mask)$/.test(method)) return {};
+  return Object.assign({ method }, method === "mask" && env.PAINT_FACE === "1" ? { face: true } : {});
+}
+
+// Us (the admin page): paint every page of a paid storybook again with the current method, in the background.
+// The pages it had are kept under toon/<id>/prev/ (deleted with the rest of the book). No email is sent and a
+// held book stays held, so nothing prints until we release it.
+export async function repaintBook(env, meta, updateMeta) {
+  const s = storyOf(env, meta), pm = paintMethod(env);
+  if (!s) return { ok: false, error: "Not a storybook" };
+  if (!pm.method) return { ok: false, error: "PAINT_METHOD isn't set" };
+  const slots = Object.keys(s.story.scenes).map(n => "s" + n);
+  for (const slot of slots) for (const ext of [".png", ".web.webp"]) {
+    const o = await env.BUCKET.get("toon/" + meta.id + "/" + slot + ext);
+    if (o) await env.BUCKET.put("toon/" + meta.id + "/prev/" + slot + ext, o.body, { httpMetadata: o.httpMetadata });
+  }
+  await updateMeta(env, meta.id, m => {
+    m.paint = m.paint || {};
+    delete m.paint.method; delete m.paint.face; Object.assign(m.paint, pm);
+    m.paint.fails = {}; delete m.paint.stuckAt; m.paint.repaintAt = Date.now();
+    for (const slot of slots) if (m.slots[slot] && m.slots[slot].toon) m.slots[slot].size = "old";  // missing() then paints it again
+  });
+  await requeue(env, meta.id);
+  return { ok: true, pages: slots.length };
 }
 
 // Put a paid storybook back in the paint queue (after a stuck alert, or for books paid before this existed).
