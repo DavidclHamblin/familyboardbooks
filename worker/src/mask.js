@@ -285,8 +285,11 @@ export async function paintMask(env, id, key, story, n, deps, note) {
     check = Object.assign(check, { rounds, boxes: Object.fromEntries(cast.map(r => [r, rects[r]])) });
   }
   if (note) {
-    const drawn = await deps.drawStory(env, [{ bytes: page, type: "image/jpeg" }], "IMAGE 1 is a finished page of a children's picture book. Make this one change the family asked for, if it fits a children's picture book: “" + note +
-      "”. Keep everything else exactly as it is. No text or letters.", "16:9", env.PRINT_IMAGE_SIZE || "4K");
+    // The portraits go along too, so a note such as "make her face match her portrait" has something to match.
+    const who = cast.map((r, i) => "IMAGE " + (i + 2) + " is the portrait of " + story.roles[r].name).join("; ");
+    const drawn = await deps.drawStory(env, [{ bytes: page, type: "image/jpeg" }].concat(cast.map(r => portraits[r])), "IMAGE 1 is a finished page of a children's picture book. " + (who ? who + ": every face on the page must keep matching its portrait. " : "") +
+      "Make this one change the family asked for, if it fits a children's picture book: “" + note +
+      "”. Keep everything else exactly as it is: the setting, the painting style, everyone's size and place, and the empty area for the words. No text or letters.", "16:9", env.PRINT_IMAGE_SIZE || "4K");
     return { out: Object.assign(drawn, { skipped }), check: Object.assign(check, { engines: [...engines].join(","), at: Date.now() }) };
   }
   return { out: { bytes: page, type: "image/jpeg", engine: "gemini", size: env.PRINT_IMAGE_SIZE || "4K", skipped }, check: Object.assign(check, { engines: [...engines].join(","), at: Date.now() }) };
