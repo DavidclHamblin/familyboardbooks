@@ -53,18 +53,51 @@ export function checkPrompt(storyKey, cast) {
 
 // The check's answer as: ok, the characters to paint again, whether to start again from our page, and a short note.
 export function judge(answer, cast) {
-  const c = (answer && answer.characters) || {}, fails = [], notes = [];
+  const c = (answer && answer.characters) || {}, fails = [], notes = [], issues = {};
   let restart = answer && answer.people_ok === false;
   for (const role of cast) {
     const x = c[role];
     if (!x) { fails.push(role); notes.push(role + ": not found"); continue; }
     if (x.family === false || x.style === false || x.expression === false) fails.push(role);
     if (x.size === false) restart = true;
-    if (x.family === false || x.style === false || x.size === false || x.expression === false)
+    if (x.family === false || x.style === false || x.size === false || x.expression === false) {
+      issues[role] = { family: x.family === false, size: x.size === false, style: x.style === false, expression: x.expression === false, why: String(x.why || "").slice(0, 160) };
       notes.push(role + ": " + [x.family === false && "not like the portrait", x.size === false && "wrong size", x.style === false && "looks pasted in", x.expression === false && "wrong expression"].filter(Boolean).join(", ") + (x.why ? " (" + String(x.why).slice(0, 80) + ")" : ""));
+    }
   }
   if (answer && answer.people_ok === false) notes.push("people: " + String(answer.why || "someone missing, twice or extra").slice(0, 80));
-  return { ok: !fails.length && !restart, fails, restart: !!restart, notes: notes.join("; ") };
+  return { ok: !fails.length && !restart, fails, restart: !!restart, notes: notes.join("; "), issues };
+}
+
+// A precise note for "Paint this page again", written from what the automatic check found (admin page).
+// Works from check.issues, or from the notes text of checks saved before issues were kept.
+export function suggestNote(storyKey, check, names) {
+  const s = STORIES[storyKey];
+  if (!s || !check || check.ok !== false) return "";
+  let issues = check.issues;
+  if (!issues || !Object.keys(issues).length) {
+    issues = {};
+    const roles = Object.keys(s.roles), text = String(check.notes || "");
+    const at = roles.map(r => [r, text.indexOf(r + ": ")]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1]);
+    at.forEach(([role, i], k) => {
+      const part = text.slice(i + role.length + 2, k + 1 < at.length ? at[k + 1][1] : text.length);
+      const why = (/\(([^)]*)\)?/.exec(part) || [])[1] || "";
+      issues[role] = { family: /not like the portrait/.test(part), size: /wrong size/.test(part), style: /pasted/.test(part), expression: /wrong expression/.test(part), why: why.replace(/[;\s]+$/, "") };
+    });
+  }
+  const out = [];
+  for (const [role, x] of Object.entries(issues)) {
+    if (!s.roles[role]) continue;
+    const own = ((names && names[role]) || "").trim(), who = (own ? own + " (" + s.roles[role].name + ")" : s.roles[role].name);
+    const asks = [];
+    if (x.family) asks.push("make the face, hair and skin tone match " + who + "'s portrait exactly");
+    if (x.expression) asks.push("give " + (asks.length ? own || s.roles[role].name : who) + " the same expression as in our example page" + (/instead of (\w+)/.test(x.why || "") ? " (" + /instead of (\w+)/.exec(x.why)[1] + ")" : ""));
+    if (x.style) asks.push("paint " + (asks.length ? own || s.roles[role].name : who) + " in the same soft painted style as the rest of the page, not pasted in");
+    if (x.size) asks.push("make " + (asks.length ? own || s.roles[role].name : who) + " the same size and in the same place as in our example page");
+    if (asks.length) out.push(asks.join(", and "));
+  }
+  if (/people:/.test(check.notes || "")) out.push("make sure nobody appears twice and nobody is missing");
+  return out.length ? (out.join(". ") + ". Change only this; keep everything else exactly as it is.").replace(/^./, c => c.toUpperCase()) : "";
 }
 
 // Paint scene n of a family's book. deps: drawStory, storybookArt, loadImage, checkPicture, touch (keeps the slot
