@@ -225,6 +225,23 @@ async function repaintBox(env, deps, key, role, page, rect, W, H, portrait, ref,
   return { page: next, engine, skipped, score: best.score, notes };
 }
 
+// The page check sees the whole page shrunk to 1024 px, where a small figure's face is a few pixels, so a generic
+// face can pass. This second look compares each person's own box, at full detail, with their portrait.
+export function likenessPrompt(name) {
+  return "IMAGE 1 is a close-up of " + name + ", cut from a page of a children's picture book. IMAGE 2 is the portrait of the real person who plays " + name + " in this family's book. " +
+    "Is IMAGE 1 clearly the same person as IMAGE 2: face shape, eyes, nose, skin tone, hair colour, length and texture, age, and glasses or beard? Ignore the costume, pose, expression and painting style. " +
+    "Be strict: a generic face that could be any child or adult is false. Reply with JSON only: {\"same\":true,\"why\":\"a few words\"}";
+}
+export function applyLikeness(check, role, answer) {
+  if (!answer || answer.same !== false) return check;
+  const why = String(answer.why || "face doesn't match the portrait").slice(0, 120);
+  const issues = Object.assign({}, check.issues || {});
+  issues[role] = Object.assign({ family: false, size: false, style: false, expression: false, why: "" }, issues[role] || {}, { family: true });
+  if (!issues[role].why) issues[role].why = why;
+  return Object.assign({}, check, { ok: false, fails: [...new Set((check.fails || []).concat(role))], issues,
+    notes: ((check.notes ? check.notes + "; " : "") + role + ": close-up not like the portrait (" + why + ")") });
+}
+
 // Paint scene n of a family's book. deps: drawStory, storybookArt, loadImage, checkPicture, touch.
 // deps.paintOpts (test copies): { swap: face swap after each repaint, tries: how many repaints to score and pick from }.
 export async function paintMask(env, id, key, story, n, deps, note) {
@@ -271,6 +288,13 @@ export async function paintMask(env, id, key, story, n, deps, note) {
       try {
         check = judge(await deps.checkPicture(env, [{ bytes: page, type: "image/jpeg" }, example].concat(cast.map(r => portraits[r])), checkPrompt(key, cast)), cast);
       } catch (e) { check = { ok: null, notes: "check failed: " + String(e.message || e).slice(0, 120) }; break; }
+      for (const role of cast) {
+        if ((check.issues || {})[role] && check.issues[role].family) continue;  // already failed on likeness
+        try {
+          const crop = { bytes: await cut(env, page, rects[role]), type: "image/jpeg" };
+          check = applyLikeness(check, role, await deps.checkPicture(env, [crop, portraits[role]], likenessPrompt(story.roles[role].name)));
+        } catch (e) { console.error("close-up check failed", id, n, role, e.message); }
+      }
       // Someone whose box kept coming back pasted still shows our example character: that's a fail, whatever the check said.
       if (pastedRoles.length) check = Object.assign(check, { ok: false, fails: [...new Set((check.fails || []).concat(pastedRoles))], notes: ((check.notes || "") + " pasted figure: " + pastedRoles.join(", ")).trim() });
       if (check.ok || rounds >= rounds_max) break;
