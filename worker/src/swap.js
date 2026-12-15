@@ -97,7 +97,7 @@ export function suggestNote(storyKey, check, names) {
     if (asks.length) out.push(asks.join(", and "));
   }
   if (/people:/.test(check.notes || "")) out.push("make sure nobody appears twice and nobody is missing");
-  return out.length ? (out.join(". ") + ". Change only this; keep everything else exactly as it is.").replace(/^./, c => c.toUpperCase()) : "";
+  return out.length ? out.map(x => x.charAt(0).toUpperCase() + x.slice(1)).join(". ") + ". Change only this; keep everything else exactly as it is." : "";
 }
 
 // Paint scene n of a family's book. deps: drawStory, storybookArt, loadImage, checkPicture, touch (keeps the slot
