@@ -1,4 +1,4 @@
-import { STORIES, WHO, WHERE, WIDE_POSES, characterPrompt, standinPrompt, villainPrompt, scenePrompt, setPrompt, posePrompt, PEOPLE_POSES, PET_POSES } from "./stories.js";
+import { STORIES, WHO, WHERE, WIDE_POSES, characterPrompt, standinPrompt, villainPrompt, scenePrompt, setPrompt, posePrompt, PEOPLE_POSES, PET_POSES, propPrompt, groupPrompt, setCheckPrompt, groupCheckPrompt, pageCheckPrompt } from "./stories.js";
 import { PKG_RE, luluEnv, luluReady, printProducts, quote } from "./lulu.js";
 import { productFor, shippingFrom, enqueue, servePrintFile, runPrintQueue, testPdf } from "./printing.js";
 import { retention, keepPage, deleteAt, sampleReminder } from "./retention.js";
@@ -379,6 +379,43 @@ async function sceneRefs(env, id, story, storyKey, n, isArt) {
 // A family's note on what to change in a page, kept short and plain before it goes into the painting instructions.
 function cleanNote(s) { return String(s || "").replace(/[\u0000-\u001f"<>{}\[\]`]/g, " ").replace(/\s+/g, " ").trim().slice(0, 200); }
 
+// Only our art drafts (ART_DRAFTS, with their secret token) may paint sets or use the page check.
+async function artAllowed(env, body) {
+  const art = String(body.draft || ""), artMeta = ID_RE.test(art) && (env.ART_DRAFTS || "").split(",").map(x => x.trim()).includes(art) ? await getMeta(env, art) : null;
+  return !!(artMeta && typeof body.token === "string" && timingSafeEqual(await sha256(body.token), artMeta.tokenHash));
+}
+// Reference images for a Learn to Read set: the book's props it shows, then the scene it should look like (stories.js setRefsText).
+async function setRefs(env, name, sc) {
+  const refs = [];
+  for (const p of sc.props || []) { const img = await loadImage(env, "sets/" + name + "/prop-" + p + ".png"); if (!img) return { missing: "the " + p }; refs.push(img); }
+  if (sc.like) { const img = await loadImage(env, "sets/" + name + "/s" + sc.like + ".png"); if (!img) return { missing: "scene " + sc.like }; refs.push(img); }
+  return { refs };
+}
+// Reference images for a group cut-out: each person's drawing (where(role) gives its key), then the prop.
+async function groupRefs(env, name, g, where) {
+  const refs = [];
+  for (const role of g.who) { const img = await loadImage(env, where(role)); if (!img) return { missing: role }; refs.push(img); }
+  const prop = await loadImage(env, "sets/" + name + "/prop-" + g.prop + ".png");
+  if (!prop) return { missing: "the " + g.prop };
+  refs.push(prop);
+  return { refs };
+}
+// Paints, then (with checkText) asks the AI whether the picture shows what it should, and paints again until it passes,
+// up to `tries` times. Keeps the last picture if none passes, with the check that says why. A broken check never blocks a picture.
+async function drawChecked(env, refs, text, aspect, size, checkText, tries) {
+  let out, check = null;
+  for (let i = 0; i < (checkText ? tries : 1); i++) {
+    out = await drawStory(env, refs, text, aspect, size);
+    if (!checkText || out.engine === "mock") return { out, check };
+    try { check = await checkPicture(env, [out].concat(refs), checkText); }
+    catch (e) { console.error("set check failed", e.message); return { out, check: { ok: null, why: e.message } }; }
+    check.tries = i + 1;
+    if (check.ok !== false && !(check.missing || []).length) { check.ok = true; return { out, check }; }
+    check.ok = false;
+  }
+  return { out, check };
+}
+
 async function loadImage(env, key) {
   const o = await env.BUCKET.get(key);
   return o ? { bytes: await o.arrayBuffer(), type: o.httpMetadata?.contentType || "image/png" } : null;
@@ -611,18 +648,43 @@ async function handle(req, env) {
   //   sets/example/pose-<role>-costume-<pose>  a cut-out pose on flat magenta, keyed out by the site
   //   sets/<story>/pose-<role>-outfitN-<pose>   the same in that book's own outfit
   // POST draws one; only our art drafts (ART_DRAFTS, with their secret token) may draw. ?w=web on GET gives a WebP copy.
-  let st = /^\/api\/sets\/([a-z0-9-]{2,24})\/(s\d{1,2}|c-[a-z]{2,12}|pose-[a-z]{2,12}-[a-z0-9]{2,12}-[a-z]{2,12})$/.exec(path);
+  //   sets/<story>/prop-<name>                 a thing on many pages (the red boat), the reference for every page that shows it
+  //   sets/<story>/pose-group-<g>-in           several of the family together in a prop (all three in the boat), on magenta
+  // A scene, prop or group is checked by the AI after painting (like the storybooks' page check) and painted again,
+  // up to body.tries times (default 3), until the check passes; the answer comes back as "check".
+  // POST /api/setcheck checks a finished layered page (drawn by the site) against its words.
+  if (path === "/api/setcheck" && m === "POST") {
+    const body = await req.json().catch(() => ({}));
+    if (!(await artAllowed(env, body))) return E(403, "Not allowed");
+    const story = STORIES[body.story], n = String(body.n || "");
+    if (!story || story.brand !== "FLR" || !story.scenes[n] || typeof body.image !== "string" || body.image.length > 8e6) return E(400, "Bad page.");
+    const bin = Uint8Array.from(atob(body.image.replace(/^data:[^,]*,/, "")), c => c.charCodeAt(0));
+    try { return J({ check: await checkPicture(env, [{ bytes: bin.buffer, type: "image/jpeg" }], pageCheckPrompt(body.story, n, body.words)) }); }
+    catch (e) { return E(502, "Check failed: " + e.message); }
+  }
+  let st = /^\/api\/sets\/([a-z0-9-]{2,24})\/(s\d{1,2}|c-[a-z]{2,12}|prop-[a-z]{2,12}|pose-[a-z]{2,12}-[a-z0-9]{2,12}-[a-z]{2,12})$/.exec(path);
   if (st && m === "GET") return serveSet(env, req, "sets/" + st[1] + "/" + st[2], url.searchParams.get("w") === "web");
   if (st && m === "POST") {
     const body = await req.json().catch(() => ({}));
-    const art = String(body.draft || ""), artMeta = ID_RE.test(art) && (env.ART_DRAFTS || "").split(",").map(x => x.trim()).includes(art) ? await getMeta(env, art) : null;
-    if (!artMeta || typeof body.token !== "string" || !timingSafeEqual(await sha256(body.token), artMeta.tokenHash)) return E(403, "Not allowed");
+    if (!(await artAllowed(env, body))) return E(403, "Not allowed");
     const name = st[1], slot = st[2], size = /^[124]K$/.test(body.size || "") ? body.size : null;
-    let text, refs = [], aspect = "3:4";
+    let text, refs = [], aspect = "3:4", checkText = null;
     if (slot[0] === "s") {
+      const story = STORIES[name], n = slot.slice(1);
+      if (!story || story.brand !== "FLR" || !story.scenes[n]) return E(404, "Unknown scene.");
+      const r = await setRefs(env, name, story.scenes[n]);
+      if (r.missing) return E(409, "Paint " + r.missing + " first.");
+      text = setPrompt(name, n); aspect = "16:9"; refs = r.refs; checkText = setCheckPrompt(name, n);
+    } else if (slot.startsWith("prop-")) {
       const story = STORIES[name];
-      if (!story || story.brand !== "FLR" || !story.scenes[slot.slice(1)]) return E(404, "Unknown scene.");
-      text = setPrompt(name, slot.slice(1)); aspect = "16:9";
+      if (!story || story.brand !== "FLR" || !(story.props || {})[slot.slice(5)]) return E(404, "Unknown prop.");
+      text = propPrompt(name, slot.slice(5)); aspect = "4:3";
+    } else if (slot.startsWith("pose-group-")) {
+      const story = STORIES[name], gid = slot.split("-")[2];
+      if (!story || story.brand !== "FLR" || !(story.groups || {})[gid]) return E(404, "Unknown group.");
+      const r = await groupRefs(env, name, story.groups[gid], role => "sets/example/c-" + role + ".png");
+      if (r.missing) return E(409, "Draw " + r.missing + " first.");
+      text = groupPrompt(name, gid); aspect = "4:3"; refs = r.refs; checkText = groupCheckPrompt(name, gid);
     } else {
       // Our example family lives in sets/example; a pose in a book's own outfit (outfit3… differ from book to book)
       // lives with that book's scenes, in sets/<story>. Every Learn to Read story shares one style and the usual costumes.
@@ -642,13 +704,13 @@ async function handle(req, env) {
         if (WIDE_POSES.includes(pose)) aspect = "4:3";
       }
     }
-    let out;
-    try { out = await drawStory(env, refs, text, aspect, size); }
+    let out, check = null;
+    try { ({ out, check } = await drawChecked(env, refs, text, aspect, size, checkText, Math.min(4, Math.max(1, num(body.tries, 3))))); }
     catch (e) { console.error("set failed", name, slot, e.message); return E(502, "We couldn't draw this one. Please try again."); }
     const key = "sets/" + name + "/" + slot;
     await env.BUCKET.put(key + ".png", out.bytes, { httpMetadata: { contentType: out.type }, customMetadata: { engine: out.engine, size: out.size || "1K" } });
     await env.BUCKET.delete(key + ".web.webp");
-    return J({ ok: true, key, engine: out.engine, size: out.size || "1K" });
+    return J({ ok: true, key, engine: out.engine, size: out.size || "1K", check });
   }
 
   // Create a draft.
@@ -852,7 +914,8 @@ async function handle(req, env) {
       story = STORIES[body.story];
       if (!story || story.brand !== "FLR") return E(400, "Unknown story.");
       const [, role, outfit, pose] = slot.split("-"), isPet = role === "pet";
-      if (!story.roles[role] || !(isPet ? PET_POSES : PEOPLE_POSES)[pose] || !(outfit === "costume" || story.roles[role][outfit])) return E(400, "Unknown pose.");
+      if (role === "group") { if (!(story.groups || {})[outfit]) return E(400, "Unknown pose."); }  // the family together in the book's boat (pose-group-<g>-in)
+      else if (!story.roles[role] || !(isPet ? PET_POSES : PEOPLE_POSES)[pose] || !(outfit === "costume" || story.roles[role][outfit])) return E(400, "Unknown pose.");
       if (body.who && !WHO.includes(body.who)) return E(400, "Unknown person.");
       poseParts = { role, outfit, pose, isPet };
     }
@@ -914,10 +977,17 @@ async function handle(req, env) {
       catch (e) { console.error("scene failed", id, slot, e.message); await release(false); return E(502, "We couldn't draw this scene. Please try again."); }
     } else if (isPose) {
       const { role, outfit, pose, isPet } = poseParts;
+      if (role === "group") {
+        const r = await groupRefs(env, body.story, story.groups[outfit], who => "toon/" + id + "/c-" + who + ".png");
+        if (r.missing) { await release(false); return E(409, "Draw " + (story.roles[r.missing] ? story.roles[r.missing].name : r.missing) + " first."); }
+        try { out = (await drawChecked(env, r.refs, groupPrompt(body.story, outfit), "4:3", null, groupCheckPrompt(body.story, outfit), 2)).out; }
+        catch (e) { console.error("group failed", id, slot, e.message); await release(false); return E(502, "We couldn't draw this one. Please try again."); }
+      } else {
       const ref = await loadImage(env, "toon/" + id + "/c-" + role + ".png");
       if (!ref) { await release(false); return E(409, "Draw " + story.roles[role].name + " first."); }
       try { out = await drawStory(env, [ref], posePrompt(body.story, role, outfit, pose, isPet, body.who), WIDE_POSES.includes(pose) ? "4:3" : "3:4"); }
       catch (e) { console.error("pose failed", id, slot, e.message); await release(false); return E(502, "We couldn't draw this one. Please try again."); }
+      }
     } else if (noPhoto) {
       // Learn to Read: our example family's drawing of this role shows the house style (sets/example/c-<role>).
       const styleImg = slot !== "c-villain" ? await styleImage(env, story, body.story, slot.slice(2)) : null;
