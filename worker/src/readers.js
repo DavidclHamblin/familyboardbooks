@@ -1328,78 +1328,127 @@ export const READERS = {
     ],
     "text": "right",
     "others": false,
-    "desc": "A little red rowing boat at a lake jetty; the child, the grown-up and the pet climb in",
-    "poses": {
-     "adult": "stand",
-     "child": "stand",
-     "pet": "stand"
-    }
+    "desc": "A calm lake on a sunny morning with gentle green hills and trees around it. A small wooden jetty runs out from the grassy bank on the far left into the water. No boat anywhere",
+    "ground": "open, calm lake water with gentle ripples and no boat on it",
+    "must": [
+     "a small wooden jetty at the water's edge",
+     "open lake water in the bottom left, with no boat on it",
+     "no boat anywhere"
+    ],
+    "group": "dry",
+    "poses": {}
    },
    "2": {
     "cast": [
      "adult",
-     "child"
+     "child",
+     "pet"
     ],
     "text": "left",
     "others": false,
-    "desc": "the grown-up rows; the child leans over the side looking into the water",
-    "poses": {
-     "adult": "stand",
-     "child": "crouch"
-    }
+    "desc": "Out on the same calm lake, seen from water level: open water fills the whole foreground, green hills and trees on the far shore, the little jetty small and far away. No boat anywhere",
+    "ground": "open, calm lake water with ripples, and no boat on it",
+    "must": [
+     "open lake water across the whole foreground",
+     "no boat anywhere"
+    ],
+    "like": 1,
+    "group": "dry",
+    "poses": {}
    },
    "3": {
-    "cast": [],
-    "text": "right",
-    "others": false,
-    "desc": "The red boat bobs on gentle ripples in the middle of a lake with hills around"
-   },
-   "4": {
-    "cast": [],
-    "text": "left",
-    "others": false,
-    "desc": "A mother duck and six ducklings paddle past in a line"
-   },
-   "5": {
     "cast": [
+     "adult",
+     "child",
      "pet"
     ],
     "text": "right",
     "others": false,
-    "desc": "A silver fish leaps out of the water near the boat; the pet stares",
-    "poses": {
-     "pet": "stand"
-    }
+    "desc": "A wide view of the same calm lake with gentle ripples and green hills all around it under a big blue sky with soft clouds. No boat anywhere",
+    "ground": "open lake water with gentle ripples, and no boat on it",
+    "must": [
+     "a wide lake with gentle ripples",
+     "green hills all around",
+     "no boat anywhere"
+    ],
+    "like": 1,
+    "group": "dry",
+    "poses": {}
+   },
+   "4": {
+    "cast": [
+     "adult",
+     "child",
+     "pet"
+    ],
+    "text": "left",
+    "others": false,
+    "desc": "The same calm lake. On the left half of the water, a brown mother duck leads six fluffy yellow ducklings paddling past in a line from left to right, all clearly visible. No boat anywhere",
+    "ground": "open lake water with ripples, and no boat on it",
+    "must": [
+     "a mother duck",
+     "exactly six ducklings in a line behind her, on the left half",
+     "no boat anywhere"
+    ],
+    "like": 1,
+    "group": "dry",
+    "poses": {}
+   },
+   "5": {
+    "cast": [
+     "adult",
+     "child",
+     "pet"
+    ],
+    "text": "right",
+    "others": false,
+    "desc": "The same calm lake, one continuous view of water from edge to edge with the far shore and hills running straight across the whole picture. At about 55% across, a shiny silver fish leaps right out of the water with a little splash and rings of ripples. No boat anywhere",
+    "ground": "open lake water with ripples, and no boat on it",
+    "must": [
+     "a silver fish leaping out of the water, near the middle",
+     "one continuous view: the shore line and hills line up across the middle with no seam",
+     "no boat anywhere"
+    ],
+    "like": 1,
+    "group": "dry",
+    "poses": {}
    },
    "6": {
     "cast": [
      "adult",
-     "child"
+     "child",
+     "pet"
     ],
     "text": "left",
     "others": false,
-    "desc": "Rain starts; the grown-up hands the child a yellow raincoat",
-    "poses": {
-     "adult": "hold",
-     "child": "stand"
-    },
-    "wear": {
-     "child": "outfit3"
-    }
+    "desc": "The same lake as grey clouds roll in and rain starts to fall: raindrops make little rings all over the water, the hills look misty. No boat anywhere, nothing on the shore",
+    "ground": "open lake water dotted with raindrops, and no boat on it",
+    "must": [
+     "rain falling, with raindrop rings on the water",
+     "grey clouds",
+     "no boat anywhere"
+    ],
+    "like": 1,
+    "group": "rain",
+    "poses": {}
    },
    "7": {
     "cast": [
+     "adult",
+     "child",
      "pet"
     ],
     "text": "right",
     "others": false,
-    "desc": "the pet sits in the boat, soaking wet and looking grumpy",
-    "poses": {
-     "pet": "sit"
-    },
-    "wear": {
-     "child": "outfit3"
-    }
+    "desc": "The same lake in heavy rain: lines of rain falling, splashes and rings all over the water, grey sky, the hills misty. No boat anywhere",
+    "ground": "open lake water splashed by heavy rain, and no boat on it",
+    "must": [
+     "heavy rain falling",
+     "no boat anywhere"
+    ],
+    "like": 1,
+    "group": "rain",
+    "poses": {}
    },
    "8": {
     "cast": [
@@ -1409,29 +1458,35 @@ export const READERS = {
     ],
     "text": "left",
     "others": false,
-    "desc": "The boat bumps a rock near the shore; everyone wobbles",
-    "poses": {
-     "adult": "stand",
-     "child": "stand",
-     "pet": "stand"
-    },
-    "wear": {
-     "child": "outfit3"
-    }
+    "desc": "The same lake in the rain, near the grassy shore. A big round grey rock sticks up out of the water at about 52% across, near the bottom, with a splash of water against it. No boat anywhere",
+    "ground": "open lake water in the rain, and no boat on it",
+    "must": [
+     "a big grey rock sticking out of the water near the middle",
+     "rain falling",
+     "no boat anywhere"
+    ],
+    "like": 1,
+    "group": "rain",
+    "poses": {}
    },
    "9": {
     "cast": [
-     "child"
+     "adult",
+     "child",
+     "pet"
     ],
     "text": "right",
     "others": false,
-    "desc": "the child checks the side of the boat; no damage, everyone smiles",
-    "poses": {
-     "child": "stand"
-    },
-    "wear": {
-     "child": "outfit3"
-    }
+    "desc": "The same lake near the grassy shore in light rain, the big grey rock a little way behind on the right, the wooden jetty visible further along the shore. No boat anywhere",
+    "ground": "open lake water in light rain, and no boat on it",
+    "must": [
+     "light rain",
+     "the same lake and hills as the other page",
+     "no boat anywhere"
+    ],
+    "like": 1,
+    "group": "rain",
+    "poses": {}
    },
    "10": {
     "cast": [
@@ -1441,7 +1496,17 @@ export const READERS = {
     ],
     "text": "left",
     "others": false,
-    "desc": "Back at the jetty, all three drip and laugh; the rain stops and the sun comes out",
+    "desc": "The same lake as the rain stops and the sun comes out, a rainbow over the hills. The wooden jetty runs along the bottom of the right half of the picture. The red rowing boat is tied to the jetty, floating empty in the water on its left side at about 38% across",
+    "ground": "the wooden boards of the jetty",
+    "must": [
+     "the red rowing boat, empty, tied up at the jetty",
+     "the wooden jetty along the bottom right",
+     "the sun coming out after rain"
+    ],
+    "like": 1,
+    "props": [
+     "boat"
+    ],
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -1450,6 +1515,34 @@ export const READERS = {
     "wear": {
      "child": "outfit3"
     }
+   }
+  },
+  "props": {
+   "boat": "the family's little wooden rowing boat: painted bright red outside with a white rim along the top edge, honey-coloured wooden seats inside, and two wooden oars"
+  },
+  "groups": {
+   "dry": {
+    "prop": "boat",
+    "who": [
+     "adult",
+     "child",
+     "pet"
+    ],
+    "how": "all three sit together in the red rowing boat, seen side-on with its front pointing right: the grown-up sits on the middle seat facing left, holding both oars; the child kneels at the front, leaning over the side and looking down at the water; the pet sits at the back with its head up. Only the boat and the three of them, the bottom of the boat flat as if floating on water"
+   },
+   "rain": {
+    "prop": "boat",
+    "who": [
+     "adult",
+     "child",
+     "pet"
+    ],
+    "wear": {
+     "child": "a yellow raincoat over the usual clothes",
+     "adult": "+with rain-soaked hair",
+     "pet": "+soaking wet, fur flattened and dripping, looking grumpy"
+    },
+    "how": "all three sit together in the red rowing boat in the rain, seen side-on with its front pointing right: the grown-up sits on the middle seat holding both oars; the child sits at the front in a yellow raincoat, smiling; the pet sits at the back, soaking wet and grumpy. Only the boat and the three of them, the bottom of the boat flat as if floating on water"
    }
   }
  },

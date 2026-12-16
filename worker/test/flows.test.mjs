@@ -186,3 +186,25 @@ console.log("all passed");
   r = await api("/api/mail-test", { method: "POST" }); j = await r.json(); assert.equal(j.ok, false);
   console.log("ok  sample email goes only to the brand inbox, rate-limited");
 }
+
+// Learn to Read sets: a book's prop (the red boat) comes first; scenes that show it, or look like scene 1, need those first;
+// the family-in-the-boat group needs the example family's drawings; only our art drafts may paint.
+{
+  const art = "artartartartartartar", artTok = "arttoken";
+  const artHash = Buffer.from(await webcrypto.subtle.digest("SHA-256", new TextEncoder().encode(artTok))).toString("hex");
+  await env.BUCKET.put("meta/" + art + ".json", JSON.stringify({ id: art, tokenHash: artHash, slots: {}, created: Date.now(), book: "flr" }));
+  env.ART_DRAFTS = art;
+  const paint = (slot, extra) => api("/api/sets/s3-boat/" + slot, { method: "POST", body: JSON.stringify(Object.assign({ draft: art, token: artTok }, extra || {})) });
+  let r = await paint("prop-boat", { token: "wrong" }); assert.equal(r.status, 403);
+  r = await paint("s10"); assert.equal(r.status, 409, "scene 10 needs the boat and scene 1 first");
+  r = await paint("pose-group-dry-in"); assert.equal(r.status, 409, "the group needs the example family first");
+  r = await paint("prop-boat"); assert.equal(r.status, 200, await r.clone().text());
+  r = await paint("prop-ship"); assert.equal(r.status, 404);
+  r = await paint("s1"); assert.equal(r.status, 200);
+  r = await paint("s10"); assert.equal(r.status, 200); assert.ok(await env.BUCKET.get("sets/s3-boat/s10.png"));
+  for (const role of ["adult", "child", "pet"]) await env.BUCKET.put("sets/example/c-" + role + ".png", new Uint8Array(300));
+  r = await paint("pose-group-dry-in"); assert.equal(r.status, 200, await r.clone().text());
+  r = await paint("pose-group-wet-in"); assert.equal(r.status, 404);
+  r = await api("/api/setcheck", { method: "POST", body: JSON.stringify({ draft: art, token: "nope", story: "s3-boat", n: 1, image: "AA" }) }); assert.equal(r.status, 403);
+  console.log("ok  Learn to Read sets: boat prop, scenes that keep it and the place, family-in-the-boat cut-out");
+}
