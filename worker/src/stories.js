@@ -348,7 +348,7 @@ export function groupCheckPrompt(story, gid) {
 export function pageCheckPrompt(story, n, words) {
   const s = STORIES[story], sc = s.scenes[n];
   return "You are checking a finished page of a children's early-reader book before it is printed. IMAGE 1 is the picture. The words on the page are: \"" + String(words || "").slice(0, 300) +
-    "\". The picture should show: " + sc.desc + (sc.must && sc.must.length ? "; including " + sc.must.join("; ") : "") + ". " +
+    "\". The picture should show: " + (sc.page || sc.desc) + ". " +
     "A child reading must be able to see in the picture everything the words say: who is there, where they are (for example IN the boat, not on land), what they are doing and the things named. " +
     "Reply with JSON only: {\"ok\":true,\"missing\":[\"each thing the words or description say that the picture does not show, in a few words\"],\"why\":\"a few words\"}";
 }
