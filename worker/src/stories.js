@@ -294,7 +294,8 @@ export function setPrompt(story, n) {
 export function setRefsText(s, sc) {
   const props = sc.props || [], parts = [];
   props.forEach((p, i) => parts.push("IMAGE " + (i + 1) + " shows " + s.props[p] + ", which appears on every page of this book: draw exactly this one (the same shape, colours and details), not a different one"));
-  if (sc.like) parts.push("IMAGE " + (props.length + 1) + " is another page of this same book: it is the SAME place, so keep the same water, hills, trees, jetty, colours, light and painting style, seen from where this scene says. Do not copy any boat, people or animals from it");
+  if (sc.like && sc.away) parts.push("IMAGE " + (props.length + 1) + " is another page of this same book, showing the same lake from a DIFFERENT spot. Keep its look (the kind of hills and trees, the water colour, the light and the painting style) but NOT its layout: this view is from where this scene says, so the shore, trees and hills sit in different places, and nothing from IMAGE " + (props.length + 1) + "'s foreground (jetty, bank, reeds, rocks) is copied unless this scene asks for it. Do not copy any boat, people or animals from it");
+  else if (sc.like) parts.push("IMAGE " + (props.length + 1) + " is another page of this same book: it is the SAME place, so keep the same water, hills, trees, jetty, colours, light and painting style, seen from where this scene says. Do not copy any boat, people or animals from it");
   return parts.length ? " " + parts.join(". ") + "." : "";
 }
 
@@ -329,7 +330,8 @@ export function setCheckPrompt(story, n) {
   return "You are checking a background picture for a children's picture book before it is used. IMAGE 1 is the new picture. " +
     "It should show: " + sc.desc + ". " + (must ? "It MUST show each of these: " + must + ". " : "") +
     props.map((p, i) => "IMAGE " + (i + 2) + " is the " + p + " used on every page; any " + p + " in IMAGE 1 must clearly be this one (same colour and shape). ").join("") +
-    (sc.like ? "IMAGE " + (props.length + 2) + " is another page of the same book: IMAGE 1 should clearly be the same place (same kind of water, hills and colours). " : "") +
+    (sc.like && sc.away ? "IMAGE " + (props.length + 2) + " is another page of the same book: IMAGE 1 should look like the same lake (same kind of water, hills and colours) but seen from a DIFFERENT spot, so it must NOT be a near copy of IMAGE " + (props.length + 2) + "'s layout, and must not copy its jetty or foreground. "
+      : sc.like ? "IMAGE " + (props.length + 2) + " is another page of the same book: IMAGE 1 should clearly be the same place (same kind of water, hills and colours). " : "") +
     (sc.cast.length ? "The family is added later, so IMAGE 1 must have NO people at all" + (sc.others ? " (except small background figures the scene mentions)" : "") + ", and no dog, cat or other pet. " : "") +
     "Also check it is one continuous picture with no seam, panel line or fold down the middle, and has no words or letters. " +
     "Reply with JSON only: {\"ok\":true,\"missing\":[\"each thing from the list that is missing or wrong, in a few words\"],\"why\":\"a few words\"}";
