@@ -40,6 +40,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child pulls on a red raincoat by the front door while dark clouds gather outside the window; the grown-up and the pet watch",
+    "page": "the child pulls on a red raincoat by the front door while dark clouds gather outside the window; the grown-up and the pet watch",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -57,6 +58,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "The front of a cosy house in heavy rain, seen from the garden path. On the right, from about 65% to 95% across, the front door stands wide open under a small porch roof, with a dry doorstep and a doormat. The rest is the wet front garden: a stone path with puddles, flowers bending in the rain and rain pouring down everywhere except under the porch",
+    "page": "the grown-up holds a big floppy yellow rain hat under the porch; the pet stands out in the pouring rain, dripping wet",
     "poses": {
      "adult": "hold",
      "pet": "stand"
@@ -74,6 +76,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A cosy house seen from outside, big raindrops bouncing off the roof, the child looking up from the window",
+    "page": "A cosy house seen from outside, big raindrops bouncing off the roof, the child looking up from the window",
     "poses": {
      "child": "stand"
     },
@@ -90,6 +93,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child and the grown-up step out into the rain, faces up, laughing, the pet running ahead",
+    "page": "the child and the grown-up step out into the rain, faces up, laughing, the pet running ahead",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -107,6 +111,7 @@ export const READERS = {
     "others": false,
     "desc": "A grassy park with tall trees, a wooden fence and a winding path, in light rain. Nothing at all lies in or near the mud: no boots, shoes, clothes or toys",
     "ground": "a big, wide, squelchy brown mud puddle with blobs of mud flying up",
+    "page": "the child hops in a big muddy patch, mud splattered up red wellington boots",
     "poses": {
      "child": "cheer"
     },
@@ -122,6 +127,7 @@ export const READERS = {
     "others": false,
     "desc": "A grassy park with tall trees, a wooden fence and a winding path, in light rain",
     "ground": "a big, churned-up, squelchy brown mud patch with mud splattered around it",
+    "page": "the pet rolls on its back in the mud, completely brown, looking delighted",
     "poses": {
      "pet": "roll"
     },
@@ -137,6 +143,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A grassy park with tall trees, a wooden fence and a winding path, in the rain. A cheerful round yellow cartoon duck with an orange beak and orange webbed feet, wearing no clothes waddles along the grass in the open at about 55% across, in the middle distance, with clear grass all around it and nothing in front of it; the bottom left of the picture is open wet grass",
+    "page": "A cheerful duck waddles past in the rain; the child points at it",
     "poses": {
      "child": "point"
     },
@@ -151,6 +158,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "A grassy park with tall trees, a wooden fence and a winding path, in the rain. In the foreground, from about 30% to 60% across, a big shallow rain puddle where a cheerful round yellow cartoon duck with an orange beak and orange webbed feet, wearing no clothes splashes happily, wings flapping and water drops flying. It is the only duck or bird in the picture. The bottom right is open wet grass",
+    "page": "The duck flaps in a puddle beside the child, who copies it with arms out like wings",
     "poses": {
      "child": "cheer"
     },
@@ -163,6 +171,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A cottage garden just after the rain: the sun shining brightly in a blue sky as the last clouds drift away, a rainbow over the garden, wet grass and flowers sparkling and puddles reflecting the sky. No rain is falling anywhere",
+    "page": "The sun breaks through the clouds, a rainbow over the garden, everything shining and wet",
     "wear": {
      "child": "outfit3"
     }
@@ -176,6 +185,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Back indoors in a hallway with a tiled floor covered in muddy footprints, muddy paw prints and splodges of mud. On the right, through an open door, a bathroom with a big bubbly bath waiting",
+    "page": "Back indoors, all three are covered in mud; a bubbly bath waits through the bathroom door",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -225,6 +235,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A sunny park with a small pond fringed with reeds and lily pads, trees behind. A path leads towards the pond. Nothing lies on the ground",
+    "page": "the child and the grown-up walk through a sunny park towards a small pond with reeds",
     "poses": {
      "adult": "walk",
      "child": "walk"
@@ -240,6 +251,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "A sunny park with a small pond fringed with reeds and lily pads, trees behind, seen from the path: one continuous view with the same grass, path and sky all the way across",
+    "page": "the pet trots behind them with its tail high",
     "poses": {
      "pet": "run"
     }
@@ -251,6 +263,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A sunny park with a small pond fringed with reeds and lily pads, trees behind, on a sunny day. Nothing at all lies on the ground or on the rocks: no net, jar, bucket or toys",
+    "page": "the child holds up a little fishing net and an empty glass jar, grinning",
     "poses": {
      "child": "hold"
     },
@@ -262,13 +275,15 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "Looking down into a clear, shallow park pond from the bank: lots of small orange and silver fish swimming among pebbles, weeds and lily pads, one continuous view of water"
+    "desc": "Looking down into a clear, shallow park pond from the bank: lots of small orange and silver fish swimming among pebbles, weeds and lily pads, one continuous view of water",
+    "page": "Looking down into the clear pond: lots of small orange and silver fish"
    },
    "5": {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "Looking down into the clear, shallow park pond from the grassy bank, one continuous view of water with pebbles, lily pads and tall green water weeds across the whole width. A big golden-orange fish with big friendly eyes and a long, flowing, floaty tail hides among the weeds, near the middle of the left half, its long tail showing"
+    "desc": "Looking down into the clear, shallow park pond from the grassy bank, one continuous view of water with pebbles, lily pads and tall green water weeds across the whole width. A big golden-orange fish with big friendly eyes and a long, flowing, floaty tail hides among the weeds, near the middle of the left half, its long tail showing",
+    "page": "A big golden fish with a long flowing tail hides among green water weeds"
    },
    "6": {
     "cast": [
@@ -278,6 +293,7 @@ export const READERS = {
     "others": false,
     "desc": "A sunny park with a small pond fringed with reeds and lily pads, trees behind. The pond fills the foreground on the left half of the picture, right down to the bottom edge, with the bank and grass on the right. Nothing lies on the bank: no net, jar or bucket",
     "ground": "the grassy, muddy bank right at the water's edge, with the pond water just in front, on its left",
+    "page": "the child kneels at the edge and dips the net into the water, concentrating hard",
     "poses": {
      "child": "crouch"
     },
@@ -293,6 +309,7 @@ export const READERS = {
     "others": false,
     "desc": "A sunny park with a small pond fringed with reeds and lily pads, trees behind. In the pond, at about 55% across, the big golden-orange fish with big friendly eyes and a long, flowing, floaty tail darts away in a swirl of bubbles and ripples. Nothing lies on the bank",
     "ground": "the grassy bank at the water's edge",
+    "page": "the child holds up the empty net, surprised, as the big fish darts away in a swirl of bubbles",
     "poses": {
      "child": "hold"
     },
@@ -308,6 +325,7 @@ export const READERS = {
     "others": false,
     "desc": "A sunny park with a small pond fringed with reeds and lily pads, trees behind. The clear pond water fills the foreground from about 35% to 62% across, right down to the bottom edge, and in it, at about 50% across, the big golden-orange fish with big friendly eyes and a long, flowing, floaty tail looks up out of the water",
     "ground": "the grassy bank at the very edge of the pond",
+    "page": "the pet leans right over the edge, nose almost touching the water, staring at the big fish",
     "poses": {
      "pet": "stand"
     },
@@ -323,6 +341,7 @@ export const READERS = {
     "others": false,
     "desc": "A sunny park with a small pond fringed with reeds and lily pads, trees behind. The pond fills the whole foreground. Far off in the water at about 60% across, the big golden-orange fish with big friendly eyes and a long, flowing, floaty tail swims away",
     "ground": "the shallow pond water itself, with ripples and splashes, reaching the bottom edge",
+    "page": "the pet tumbles into the shallow pond with a big splash; the fish swims off",
     "poses": {
      "pet": "stand"
     },
@@ -339,6 +358,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "A sunny park with a small pond fringed with reeds and lily pads, trees behind, seen from the grassy bank. Wet paw prints and a puddle of pond water on the path",
+    "page": "the grown-up has pulled the pet out of the pond; the pet stands dripping wet while the child laughs",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -384,6 +404,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. A cosy child's bedroom with the lamp off, lit only by moonlight. A window with open curtains on the right side of the picture shows the dark night sky, a moon and stars. A rug, a bedside table and a shelf of teddies. There is NO bed in the room: leave a clear stretch of empty floor across the left half of the picture",
+    "page": "the child sits up in bed at night, eyes wide, listening; moonlight through the curtains",
     "poses": {
      "child": "bed"
     },
@@ -398,6 +419,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. The same cosy child's bedroom by moonlight. A big window with the curtains pulled open fills the right third of the picture, showing the dark night sky, a moon, stars and the black shapes of trees. An empty bed with the covers thrown back stands against the far wall in the middle. Bare wooden floor in front",
+    "page": "the child in pyjamas tiptoes to the window to look out at the night",
     "poses": {
      "child": "stand"
     },
@@ -413,6 +435,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. A back garden just outside the back door: a stone path, flower beds and bushes in dark blues and greens, the house's lit kitchen window glowing warm yellow, a big moon and stars in the dark sky",
+    "page": "the grown-up holds a torch; the child and the grown-up step quietly into the dark garden",
     "poses": {
      "adult": "hold",
      "child": "stand"
@@ -431,6 +454,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. A dark garden with a lawn, bushes and a big oak tree at the far right edge. A very big, bright, round full moon high in the sky a little LEFT of the middle of the picture (about 40% of the way across from the left edge), with stars around it. Moonlit grass in front",
+    "page": "the child, the grown-up and the pet stand in the dark garden; the grown-up holds the torch; they all look up at a big full moon",
     "poses": {
      "adult": "hold",
      "child": "point",
@@ -448,6 +472,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. A big old oak tree with its trunk in the middle of the picture and its branches spreading over the top of the picture, against the dark starry sky. A soft, pale-yellow cone of torchlight rises steeply from a point low on the left (a fifth of the way across and halfway up the picture) up into the branches, fading out; the torch itself is NOT in the picture. Moonlit grass. Nothing on the grass: no boots, bags, toys or torch. No writing, letters or words anywhere in the picture",
+    "page": "the child points the torch up into the branches of the big oak tree",
     "poses": {
      "child": "point"
     },
@@ -462,6 +487,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. A big oak tree on the right with a low branch reaching across. A round, fluffy brown owl with big kind eyes sits on that branch, looking down. Dark starry sky and moonlit grass",
+    "page": "A round fluffy owl with big eyes sits on a branch, looking down kindly at the child",
     "poses": {
      "child": "stand"
     },
@@ -477,6 +503,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. A big oak tree on the left with a branch reaching across the top. A round, fluffy brown owl with big kind eyes sits on that branch, looking down. Dark starry sky and moonlit grass",
+    "page": "the pet looks up at the owl, mouth open; the child holds a finger to lips",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -494,6 +521,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. A big oak tree at the far right edge with a long branch reaching across the top of the picture. A round, fluffy brown owl with big kind eyes sits calmly on that branch near the top right corner, looking down. The dark starry sky is one even colour all the way across. Moonlit grass and dark bushes",
+    "page": "The owl stays calmly on its branch; the child, the grown-up and the pet gaze up at it",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -508,7 +536,8 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "The owl flies across the moon, wings wide"
+    "desc": "The owl flies across the moon, wings wide",
+    "page": "The owl flies across the moon, wings wide"
    },
    "10": {
     "cast": [
@@ -517,6 +546,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "It is the middle of the NIGHT: a dark navy-blue sky, moonlight, deep blue shadows and no daylight anywhere. The same cosy child's bedroom with a warm bedside lamp glowing. A window on the left side shows a big moon with the small dark shape of an owl flying across it. A rug and a bedside table. There is NO bed in the room: leave a clear stretch of empty floor across the right half of the picture",
+    "page": "the child snuggled back in bed, smiling sleepily; the owl is a small shape on the moon outside",
     "poses": {
      "child": "bed"
     },
@@ -558,6 +588,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child, the grown-up and the pet arrive at a farm gate with a red barn behind",
+    "page": "the child, the grown-up and the pet arrive at a farm gate with a red barn behind",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -568,7 +599,8 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "A friendly black and white cow pokes its head out of a shed"
+    "desc": "A friendly black and white cow pokes its head out of a shed",
+    "page": "A friendly black and white cow pokes its head out of a shed"
    },
    "3": {
     "cast": [
@@ -577,6 +609,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A pink pig wallows in mud; the pet stares at it from the fence",
+    "page": "A pink pig wallows in mud; the pet stares at it from the fence",
     "poses": {
      "pet": "stand"
     }
@@ -588,6 +621,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the pet dashes towards the pig, which trots away snorting",
+    "page": "the pet dashes towards the pig, which trots away snorting",
     "poses": {
      "pet": "run"
     }
@@ -596,7 +630,8 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "A brown hen with six fluffy yellow chicks around her"
+    "desc": "A brown hen with six fluffy yellow chicks around her",
+    "page": "A brown hen with six fluffy yellow chicks around her"
    },
    "6": {
     "cast": [
@@ -605,6 +640,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child crouches and scatters corn; the chicks peck around the child's feet",
+    "page": "the child crouches and scatters corn; the chicks peck around the child's feet",
     "poses": {
      "child": "crouch"
     }
@@ -616,6 +652,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A cheeky goat has its head in the child's bag of corn",
+    "page": "A cheeky goat has its head in the child's bag of corn",
     "poses": {
      "child": "stand"
     }
@@ -628,6 +665,7 @@ export const READERS = {
     "text": "left",
     "others": true,
     "desc": "A smiling farmer leads a big gentle horse; the grown-up lifts the child up",
+    "page": "A smiling farmer leads a big gentle horse; the grown-up lifts the child up",
     "poses": {
      "adult": "hold",
      "child": "stand"
@@ -642,6 +680,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child sits proudly on the horse, waving; the grown-up and the pet look up",
+    "page": "the child sits proudly on the horse, waving; the grown-up and the pet look up",
     "poses": {
      "adult": "stand",
      "child": "wave",
@@ -657,6 +696,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Sunset over the farm; the animals settle down as the family waves goodbye",
+    "page": "Sunset over the farm; the animals settle down as the family waves goodbye",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -696,6 +736,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child with a small spade and a red bucket, the pet beside, in a garden vegetable patch",
+    "page": "the child with a small spade and a red bucket, the pet beside, in a garden vegetable patch",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -708,6 +749,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child digs hard, soil flying, feet covered in earth",
+    "page": "the child digs hard, soil flying, feet covered in earth",
     "poses": {
      "child": "crouch"
     }
@@ -719,6 +761,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the pet digs a deep hole with soil spraying out behind",
+    "page": "the pet digs a deep hole with soil spraying out behind",
     "poses": {
      "pet": "sit"
     }
@@ -730,6 +773,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child holds up a muddy old coin, eyes wide",
+    "page": "the child holds up a muddy old coin, eyes wide",
     "poses": {
      "child": "hold"
     }
@@ -741,6 +785,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child uncovers a piece of an old patterned clay pot",
+    "page": "the child uncovers a piece of an old patterned clay pot",
     "poses": {
      "child": "stand"
     }
@@ -752,6 +797,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the pet proudly pulls an old rusty garden fork out of the ground",
+    "page": "the pet proudly pulls an old rusty garden fork out of the ground",
     "poses": {
      "pet": "stand"
     }
@@ -763,6 +809,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the grown-up examines the coin with a magnifying glass at the garden table, the pot piece beside it",
+    "page": "the grown-up examines the coin with a magnifying glass at the garden table, the pot piece beside it",
     "poses": {
      "adult": "stand"
     }
@@ -774,6 +821,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Close-up of the coin showing a king's head; the grown-up looks amazed",
+    "page": "Close-up of the coin showing a king's head; the grown-up looks amazed",
     "poses": {
      "adult": "stand"
     }
@@ -785,6 +833,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child carefully places the coin in a little wooden box lined with cloth",
+    "page": "the child carefully places the coin in a little wooden box lined with cloth",
     "poses": {
      "child": "stand"
     }
@@ -797,6 +846,7 @@ export const READERS = {
     "text": "left",
     "others": true,
     "desc": "In a small town museum, the coin and pot sit in a glass case; the child and the pet look proud",
+    "page": "In a small town museum, the coin and pot sit in a glass case; the child and the pet look proud",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -835,6 +885,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child and the pet sit in a big cardboard box painted like a rocket, in the garden",
+    "page": "the child and the pet sit in a big cardboard box painted like a rocket, in the garden",
     "poses": {
      "child": "sit",
      "pet": "sit"
@@ -844,19 +895,22 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "Imagination: the cardboard rocket blasts off into the sky with a trail of stars"
+    "desc": "Imagination: the cardboard rocket blasts off into the sky with a trail of stars",
+    "page": "Imagination: the cardboard rocket blasts off into the sky with a trail of stars"
    },
    "3": {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "The rocket flies through space towards a big smiling grey moon"
+    "desc": "The rocket flies through space towards a big smiling grey moon",
+    "page": "The rocket flies through space towards a big smiling grey moon"
    },
    "4": {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "The cardboard rocket lands on the moon in a puff of moon dust"
+    "desc": "The cardboard rocket lands on the moon in a puff of moon dust",
+    "page": "The cardboard rocket lands on the moon in a puff of moon dust"
    },
    "5": {
     "cast": [
@@ -866,6 +920,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child and the pet bounce high in low gravity, laughing",
+    "page": "the child and the pet bounce high in low gravity, laughing",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -878,6 +933,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the pet digs in a moon crater, dust flying",
+    "page": "the pet digs in a moon crater, dust flying",
     "poses": {
      "pet": "sit"
     }
@@ -886,13 +942,15 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "A cute red six-legged moon bug peeps out of a crater"
+    "desc": "A cute red six-legged moon bug peeps out of a crater",
+    "page": "A cute red six-legged moon bug peeps out of a crater"
    },
    "8": {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "The moon bug hops back into its crater, peeking out shyly"
+    "desc": "The moon bug hops back into its crater, peeking out shyly",
+    "page": "The moon bug hops back into its crater, peeking out shyly"
    },
    "9": {
     "cast": [
@@ -902,6 +960,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A faint voice from Earth; the child and the pet hurry back to the rocket",
+    "page": "A faint voice from Earth; the child and the pet hurry back to the rocket",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -914,6 +973,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Back in the garden in the cardboard box; the grown-up holds out a plate of food, smiling",
+    "page": "Back in the garden in the cardboard box; the grown-up holds out a plate of food, smiling",
     "poses": {
      "adult": "hold"
     }
@@ -952,6 +1012,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A small car winds up a green hill; the child, the grown-up and the pet inside",
+    "page": "A small car winds up a green hill; the child, the grown-up and the pet inside",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -962,13 +1023,15 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "The car stops; the road ahead is full of woolly sheep"
+    "desc": "The car stops; the road ahead is full of woolly sheep",
+    "page": "The car stops; the road ahead is full of woolly sheep"
    },
    "3": {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "More and more sheep pour onto the road from a gap in the wall"
+    "desc": "More and more sheep pour onto the road from a gap in the wall",
+    "page": "More and more sheep pour onto the road from a gap in the wall"
    },
    "4": {
     "cast": [
@@ -977,6 +1040,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the grown-up beeps the horn; the sheep just stare at the car",
+    "page": "the grown-up beeps the horn; the sheep just stare at the car",
     "poses": {
      "adult": "stand"
     }
@@ -988,6 +1052,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the pet hops out of the car window, ears up",
+    "page": "the pet hops out of the car window, ears up",
     "poses": {
      "pet": "run"
     }
@@ -999,6 +1064,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the pet runs round the sheep, herding them towards the hill",
+    "page": "the pet runs round the sheep, herding them towards the hill",
     "poses": {
      "pet": "run"
     }
@@ -1010,6 +1076,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The sheep scamper up the hill; the child cheers from the car",
+    "page": "The sheep scamper up the hill; the child cheers from the car",
     "poses": {
      "child": "cheer"
     }
@@ -1018,13 +1085,15 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "Six cheeky sheep trot back onto the road, looking pleased with themselves"
+    "desc": "Six cheeky sheep trot back onto the road, looking pleased with themselves",
+    "page": "Six cheeky sheep trot back onto the road, looking pleased with themselves"
    },
    "9": {
     "cast": [],
     "text": "right",
     "others": true,
-    "desc": "A farmer in a flat cap appears on the hill and waves a crook"
+    "desc": "A farmer in a flat cap appears on the hill and waves a crook",
+    "page": "A farmer in a flat cap appears on the hill and waves a crook"
    },
    "10": {
     "cast": [
@@ -1035,6 +1104,7 @@ export const READERS = {
     "text": "left",
     "others": true,
     "desc": "The last six sheep follow the farmer; the car drives on, everyone waving",
+    "page": "The last six sheep follow the farmer; the car drives on, everyone waving",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -1075,6 +1145,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A bright seaside chip shop; the child, the grown-up and the pet walk in",
+    "page": "A bright seaside chip shop; the child, the grown-up and the pet walk in",
     "poses": {
      "adult": "walk",
      "child": "walk",
@@ -1085,7 +1156,8 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "Behind the counter, chips sizzle in a big fryer with steam rising"
+    "desc": "Behind the counter, chips sizzle in a big fryer with steam rising",
+    "page": "Behind the counter, chips sizzle in a big fryer with steam rising"
    },
    "3": {
     "cast": [
@@ -1095,6 +1167,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child holds a paper parcel of fish and chips; the grown-up holds a hot dog",
+    "page": "the child holds a paper parcel of fish and chips; the grown-up holds a hot dog",
     "poses": {
      "adult": "hold",
      "child": "hold"
@@ -1108,6 +1181,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child sits on a low sea wall by the beach, chips open on lap, the pet beside",
+    "page": "the child sits on a low sea wall by the beach, chips open on lap, the pet beside",
     "poses": {
      "child": "sit",
      "pet": "stand"
@@ -1117,7 +1191,8 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "A big seagull lands on the wall, eyeing the chips"
+    "desc": "A big seagull lands on the wall, eyeing the chips",
+    "page": "A big seagull lands on the wall, eyeing the chips"
    },
    "6": {
     "cast": [
@@ -1126,6 +1201,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "The gull hops closer; the child shoos it with a hand",
+    "page": "The gull hops closer; the child shoos it with a hand",
     "poses": {
      "child": "hold"
     }
@@ -1134,13 +1210,15 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "Seagulls everywhere: on the wall, on the chip shop roof, on a lamp post"
+    "desc": "Seagulls everywhere: on the wall, on the chip shop roof, on a lamp post",
+    "page": "Seagulls everywhere: on the wall, on the chip shop roof, on a lamp post"
    },
    "8": {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "A gull swoops and snatches a chip right from the paper"
+    "desc": "A gull swoops and snatches a chip right from the paper",
+    "page": "A gull swoops and snatches a chip right from the paper"
    },
    "9": {
     "cast": [
@@ -1149,6 +1227,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the pet barks bravely; the gulls fly off in a flurry of feathers",
+    "page": "the pet barks bravely; the gulls fly off in a flurry of feathers",
     "poses": {
      "pet": "stand"
     }
@@ -1161,6 +1240,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child and the pet share the chips in peace, sea and sunset behind",
+    "page": "the child and the pet share the chips in peace, sea and sunset behind",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -1194,6 +1274,7 @@ export const READERS = {
     "text": "right",
     "others": true,
     "desc": "the child and the grown-up arrive at a funfair at dusk, lights twinkling",
+    "page": "the child and the grown-up arrive at a funfair at dusk, lights twinkling",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -1203,7 +1284,8 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": true,
-    "desc": "A wide view of the fair: rides, stalls and strings of coloured lights"
+    "desc": "A wide view of the fair: rides, stalls and strings of coloured lights",
+    "page": "A wide view of the fair: rides, stalls and strings of coloured lights"
    },
    "3": {
     "cast": [
@@ -1212,6 +1294,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child rides a red horse on a merry-go-round, grinning",
+    "page": "the child rides a red horse on a merry-go-round, grinning",
     "poses": {
      "child": "walk"
     }
@@ -1223,6 +1306,7 @@ export const READERS = {
     "text": "left",
     "others": true,
     "desc": "At a hook-a-duck stall, the child lifts a yellow duck on a hook",
+    "page": "At a hook-a-duck stall, the child lifts a yellow duck on a hook",
     "poses": {
      "child": "hold"
     }
@@ -1234,6 +1318,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child hugs a big red teddy bear prize",
+    "page": "the child hugs a big red teddy bear prize",
     "poses": {
      "child": "hold"
     }
@@ -1246,6 +1331,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child, the grown-up and the bear sit in a little roller-coaster car",
+    "page": "the child, the grown-up and the bear sit in a little roller-coaster car",
     "poses": {
      "adult": "sit",
      "child": "sit"
@@ -1255,7 +1341,8 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "The roller-coaster car zooms down a dip, hair flying"
+    "desc": "The roller-coaster car zooms down a dip, hair flying",
+    "page": "The roller-coaster car zooms down a dip, hair flying"
    },
    "8": {
     "cast": [
@@ -1265,6 +1352,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the grown-up and the child scream and laugh with arms in the air",
+    "page": "the grown-up and the child scream and laugh with arms in the air",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -1278,6 +1366,7 @@ export const READERS = {
     "text": "right",
     "others": true,
     "desc": "At a food stall, the grown-up with a hot dog and the child with a fizzy drink",
+    "page": "At a food stall, the grown-up with a hot dog and the child with a fizzy drink",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -1290,6 +1379,7 @@ export const READERS = {
     "text": "left",
     "others": true,
     "desc": "the child asleep in bed hugging the red bear, fair lights far away through the window",
+    "page": "the child asleep in bed hugging the red bear, fair lights far away through the window",
     "poses": {
      "child": "hold"
     }
@@ -1330,6 +1420,7 @@ export const READERS = {
     "others": false,
     "desc": "A calm lake on a sunny morning with gentle green hills and trees around it. A small wooden jetty runs out from the grassy bank on the far left into the water. No boat anywhere",
     "ground": "open, calm lake water with gentle ripples and no boat on it",
+    "page": "Everyone sits in the red rowing boat beside a wooden jetty, ready to row off",
     "must": [
      "a small wooden jetty at the water's edge",
      "open lake water in the bottom left, with no boat on it",
@@ -1348,6 +1439,7 @@ export const READERS = {
     "others": false,
     "desc": "Out on the same calm lake, seen from water level: open water fills the whole foreground, green hills and trees on the far shore, the little jetty small and far away. No boat anywhere",
     "ground": "open, calm lake water with ripples, and no boat on it",
+    "page": "Everyone sits in the red boat: the grown-up rows and the child leans over the side looking into the water",
     "must": [
      "open lake water across the whole foreground",
      "no boat anywhere"
@@ -1366,6 +1458,7 @@ export const READERS = {
     "others": false,
     "desc": "A wide view of the same calm lake with gentle ripples and green hills all around it under a big blue sky with soft clouds. No boat anywhere",
     "ground": "open lake water with gentle ripples, and no boat on it",
+    "page": "The red boat with everyone in it bobs on gentle ripples in the middle of the lake, hills all around",
     "must": [
      "a wide lake with gentle ripples",
      "green hills all around",
@@ -1383,11 +1476,13 @@ export const READERS = {
     ],
     "text": "left",
     "others": false,
-    "desc": "The same calm lake. On the left half of the water, a brown mother duck leads six fluffy yellow ducklings paddling past in a line from left to right, all clearly visible. No boat anywhere",
+    "desc": "The same calm lake. On the left half of the water, ONE brown mother duck swims at the front, followed by exactly six small fluffy yellow ducklings in a single line behind her: seven birds in total and no other birds anywhere. No boat anywhere",
     "ground": "open lake water with ripples, and no boat on it",
+    "page": "Everyone in the red boat watches a mother duck and six ducklings paddle past in a line",
     "must": [
-     "a mother duck",
-     "exactly six ducklings in a line behind her, on the left half",
+     "only ONE mother duck",
+     "exactly six ducklings in ONE single line behind her, on the left half",
+     "no other birds",
      "no boat anywhere"
     ],
     "like": 1,
@@ -1404,6 +1499,7 @@ export const READERS = {
     "others": false,
     "desc": "The same calm lake, one continuous view of water from edge to edge with the far shore and hills running straight across the whole picture. At about 55% across, a shiny silver fish leaps right out of the water with a little splash and rings of ripples. No boat anywhere",
     "ground": "open lake water with ripples, and no boat on it",
+    "page": "Everyone in the red boat sees a silver fish leap out of the water close by; the pet stares at it",
     "must": [
      "a silver fish leaping out of the water, near the middle",
      "one continuous view: the shore line and hills line up across the middle with no seam",
@@ -1423,6 +1519,7 @@ export const READERS = {
     "others": false,
     "desc": "The same lake as grey clouds roll in and rain starts to fall: raindrops make little rings all over the water, the hills look misty. No boat anywhere, nothing on the shore",
     "ground": "open lake water dotted with raindrops, and no boat on it",
+    "page": "Rain starts falling on the lake; everyone is in the red boat, and the child now has the yellow raincoat on",
     "must": [
      "rain falling, with raindrop rings on the water",
      "grey clouds",
@@ -1442,6 +1539,7 @@ export const READERS = {
     "others": false,
     "desc": "The same lake in heavy rain: lines of rain falling, splashes and rings all over the water, grey sky, the hills misty. No boat anywhere",
     "ground": "open lake water splashed by heavy rain, and no boat on it",
+    "page": "In the red boat in the rain, the pet sits soaking wet and grumpy while the others smile",
     "must": [
      "heavy rain falling",
      "no boat anywhere"
@@ -1458,8 +1556,9 @@ export const READERS = {
     ],
     "text": "left",
     "others": false,
-    "desc": "The same lake in the rain, near the grassy shore. A big round grey rock sticks up out of the water at about 52% across, near the bottom, with a splash of water against it. No boat anywhere",
+    "desc": "The same lake in the rain, near the grassy shore. A big round grey rock sticks up out of the water at about 42% across, in the lower half of the picture, with a splash of water against it. The far shore has no jetty. No boat anywhere",
     "ground": "open lake water in the rain, and no boat on it",
+    "page": "In the rain, the red boat with everyone in it bumps into a big grey rock near the shore; everyone wobbles",
     "must": [
      "a big grey rock sticking out of the water near the middle",
      "rain falling",
@@ -1479,6 +1578,7 @@ export const READERS = {
     "others": false,
     "desc": "The same lake near the grassy shore in light rain, the big grey rock a little way behind on the right, the wooden jetty visible further along the shore. No boat anywhere",
     "ground": "open lake water in light rain, and no boat on it",
+    "page": "In the light rain, everyone is still in the red boat; the child checks its side and everyone smiles",
     "must": [
      "light rain",
      "the same lake and hills as the other page",
@@ -1498,6 +1598,7 @@ export const READERS = {
     "others": false,
     "desc": "The same lake as the rain stops and the sun comes out, a rainbow over the hills. The wooden jetty runs along the bottom of the right half of the picture. The red rowing boat is tied to the jetty, floating empty in the water on its left side at about 38% across",
     "ground": "the wooden boards of the jetty",
+    "page": "Back on the wooden jetty, the child, the grown-up and the pet stand dripping and laughing; the rain stops and the sun comes out",
     "must": [
      "the red rowing boat, empty, tied up at the jetty",
      "the wooden jetty along the bottom right",
@@ -1578,6 +1679,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child and the grown-up pull a rolled-up green tent out of a garden shed on a sunny afternoon; the pet watches",
+    "page": "the child and the grown-up pull a rolled-up green tent out of a garden shed on a sunny afternoon; the pet watches",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -1592,6 +1694,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child hammers a tent peg with a little mallet while the grown-up holds up the tent poles; the tent is half up",
+    "page": "the child hammers a tent peg with a little mallet while the grown-up holds up the tent poles; the tent is half up",
     "poses": {
      "adult": "hold",
      "child": "stand"
@@ -1604,6 +1707,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "Inside the little tent: a sleeping bag, a torch and a big pillow; the pet has already curled up on the pillow",
+    "page": "Inside the little tent: a sleeping bag, a torch and a big pillow; the pet has already curled up on the pillow",
     "poses": {
      "pet": "lie"
     }
@@ -1616,6 +1720,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Dusk in the garden; the grown-up and the child sit in the open tent with a glowing lantern, mugs of hot milk and a plate of biscuits",
+    "page": "Dusk in the garden; the grown-up and the child sit in the open tent with a glowing lantern, mugs of hot milk and a plate of biscuits",
     "poses": {
      "adult": "sit",
      "child": "sit"
@@ -1628,6 +1733,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "Night; the child sits up in the sleeping bag, eyes wide, holding a torch, listening; shadows of plants on the tent wall",
+    "page": "Night; the child sits up in the sleeping bag, eyes wide, holding a torch, listening; shadows of plants on the tent wall",
     "poses": {
      "child": "sit"
     }
@@ -1640,6 +1746,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child and the grown-up creep across the dark lawn, the torch beam lighting up wet grass",
+    "page": "the child and the grown-up creep across the dark lawn, the torch beam lighting up wet grass",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -1652,6 +1759,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The torch beam shows a small hedgehog nibbling in the grass; the child smiles in surprise",
+    "page": "The torch beam shows a small hedgehog nibbling in the grass; the child smiles in surprise",
     "poses": {
      "child": "stand"
     }
@@ -1663,6 +1771,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Close-up: the hedgehog looks up at the child, nose twitching; the child kneels and keeps very still",
+    "page": "Close-up: the hedgehog looks up at the child, nose twitching; the child kneels and keeps very still",
     "poses": {
      "child": "stand"
     }
@@ -1675,6 +1784,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child gently holds the pet back; the hedgehog trundles off into a flower bed",
+    "page": "the child gently holds the pet back; the hedgehog trundles off into a flower bed",
     "poses": {
      "child": "hold",
      "pet": "stand"
@@ -1688,6 +1798,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "The tent glowing softly at night; inside, the child and the pet asleep together; the moon and stars above the garden",
+    "page": "The tent glowing softly at night; inside, the child and the pet asleep together; the moon and stars above the garden",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -1726,6 +1837,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child in pyjamas presses their nose to a frosty window; outside, the garden is deep in fresh snow",
+    "page": "the child in pyjamas presses their nose to a frosty window; outside, the garden is deep in fresh snow",
     "poses": {
      "child": "stand"
     },
@@ -1741,6 +1853,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child now in a red woolly hat, scarf and coat; the grown-up carries a wooden sledge out of the shed",
+    "page": "the child now in a red woolly hat, scarf and coat; the grown-up carries a wooden sledge out of the shed",
     "poses": {
      "adult": "hold",
      "child": "stand"
@@ -1758,6 +1871,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child and the grown-up trudge up a snowy hill pulling the sledge; the pet bounds ahead in the snow",
+    "page": "the child and the grown-up trudge up a snowy hill pulling the sledge; the pet bounds ahead in the snow",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -1775,6 +1889,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child whizzes down the snowy hill on the sledge, arms up and laughing; the grown-up waves from the top",
+    "page": "the child whizzes down the snowy hill on the sledge, arms up and laughing; the grown-up waves from the top",
     "poses": {
      "adult": "wave",
      "child": "cheer"
@@ -1790,6 +1905,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the pet leaps into a snowdrift and comes out covered in white snow from nose to tail",
+    "page": "the pet leaps into a snowdrift and comes out covered in white snow from nose to tail",
     "poses": {
      "pet": "run"
     },
@@ -1805,6 +1921,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child and the grown-up roll two big snowballs; a snowman is taking shape",
+    "page": "the child and the grown-up roll two big snowballs; a snowman is taking shape",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -1820,6 +1937,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child pushes a carrot nose into the snowman's face; it wears an old hat and two pebble eyes",
+    "page": "the child pushes a carrot nose into the snowman's face; it wears an old hat and two pebble eyes",
     "poses": {
      "child": "hold"
     },
@@ -1835,6 +1953,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "A snowball bursts on the grown-up's shoulder; the grown-up spins round, pretending to be cross; the child hides behind the snowman, giggling",
+    "page": "A snowball bursts on the grown-up's shoulder; the grown-up spins round, pretending to be cross; the child hides behind the snowman, giggling",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -1850,6 +1969,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A happy snowball fight in the park, snowballs flying; the pet chases them",
+    "page": "A happy snowball fight in the park, snowballs flying; the pet chases them",
     "poses": {
      "pet": "stand"
     },
@@ -1866,6 +1986,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "In a cosy kitchen, the child and the grown-up wrapped in blankets sip hot chocolate; wet mittens dry on the radiator; the pet snoozes",
+    "page": "In a cosy kitchen, the child and the grown-up wrapped in blankets sip hot chocolate; wet mittens dry on the radiator; the pet snoozes",
     "poses": {
      "adult": "sit",
      "child": "sit",
@@ -1906,6 +2027,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A sunny sandy beach with gentle waves; the child, the grown-up and the pet arrive carrying a bucket, spade and towels",
+    "page": "A sunny sandy beach with gentle waves; the child, the grown-up and the pet arrive carrying a bucket, spade and towels",
     "poses": {
      "adult": "hold",
      "child": "hold",
@@ -1919,6 +2041,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child kneels and digs in the sand with a spade, a red bucket beside them",
+    "page": "the child kneels and digs in the sand with a spade, a red bucket beside them",
     "poses": {
      "child": "crouch"
     }
@@ -1930,6 +2053,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child lifts the bucket off a perfect sandcastle; two more stand next to it",
+    "page": "the child lifts the bucket off a perfect sandcastle; two more stand next to it",
     "poses": {
      "child": "hold"
     }
@@ -1942,6 +2066,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child and the grown-up walk along the shoreline towards some rocks, looking down for shells",
+    "page": "the child and the grown-up walk along the shoreline towards some rocks, looking down for shells",
     "poses": {
      "adult": "crouch",
      "child": "crouch"
@@ -1954,6 +2079,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child holds out three shells in a cupped hand: a pink one, a long thin one and one with a hole",
+    "page": "the child holds out three shells in a cupped hand: a pink one, a long thin one and one with a hole",
     "poses": {
      "child": "hold"
     }
@@ -1965,6 +2091,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Looking into a clear rock pool: a small red crab with raised claws, seaweed around it; the child points",
+    "page": "Looking into a clear rock pool: a small red crab with raised claws, seaweed around it; the child points",
     "poses": {
      "child": "point"
     }
@@ -1976,6 +2103,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The crab pinches the pet's nose; the pet jumps back with a startled face",
+    "page": "The crab pinches the pet's nose; the pet jumps back with a startled face",
     "poses": {
      "pet": "stand"
     }
@@ -1989,6 +2117,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the pet splashes into the shallow waves; the child and the grown-up laugh on the sand",
+    "page": "the pet splashes into the shallow waves; the child and the grown-up laugh on the sand",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -2002,6 +2131,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The tide has washed over the place where the sandcastles were; only a flat bump and the red bucket remain; the child looks surprised",
+    "page": "The tide has washed over the place where the sandcastles were; only a flat bump and the red bucket remain; the child looks surprised",
     "poses": {
      "child": "stand"
     }
@@ -2015,6 +2145,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Evening at the beach; the child, the grown-up and the pet walk home, the child holding the shells, a pink sunset over the sea",
+    "page": "Evening at the beach; the child, the grown-up and the pet walk home, the child holding the shells, a pink sunset over the sea",
     "poses": {
      "adult": "walk",
      "child": "walk",
@@ -2049,6 +2180,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A bus stop on a town street; the child and the grown-up wait as a red double-decker bus comes round the corner",
+    "page": "A bus stop on a town street; the child and the grown-up wait as a red double-decker bus comes round the corner",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -2062,6 +2194,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the grown-up shows tickets to a smiling bus driver; the child is already heading for the stairs",
+    "page": "the grown-up shows tickets to a smiling bus driver; the child is already heading for the stairs",
     "poses": {
      "adult": "hold",
      "child": "walk"
@@ -2075,6 +2208,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child sits at the big front window on the top deck of the bus, hands out like steering a wheel; the grown-up beside them",
+    "page": "the child sits at the big front window on the top deck of the bus, hands out like steering a wheel; the grown-up beside them",
     "poses": {
      "adult": "stand",
      "child": "sit"
@@ -2084,7 +2218,8 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "View from the top deck: shops, a park and a small dog in a red coat walking on the pavement"
+    "desc": "View from the top deck: shops, a park and a small dog in a red coat walking on the pavement",
+    "page": "View from the top deck: shops, a park and a small dog in a red coat walking on the pavement"
    },
    "5": {
     "cast": [
@@ -2093,6 +2228,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The bus climbs a steep hill; inside, the child leans forward as if to help it",
+    "page": "The bus climbs a steep hill; inside, the child leans forward as if to help it",
     "poses": {
      "child": "hold"
     }
@@ -2104,6 +2240,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "From the top deck: a wide view of a little town; the child points at a block of flats in the distance",
+    "page": "From the top deck: a wide view of a little town; the child points at a block of flats in the distance",
     "poses": {
      "child": "point"
     }
@@ -2116,6 +2253,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The bus at its last stop beside a large park with a pond and ducks; the child and the grown-up step off",
+    "page": "The bus at its last stop beside a large park with a pond and ducks; the child and the grown-up step off",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -2129,6 +2267,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child and the grown-up sit on a picnic blanket on the grass with sandwiches, crisps and drinks, ducks nearby",
+    "page": "the child and the grown-up sit on a picnic blanket on the grass with sandwiches, crisps and drinks, ducks nearby",
     "poses": {
      "adult": "sit",
      "child": "sit"
@@ -2141,6 +2280,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child runs up the stairs of the bus to grab the front seat on the top deck again",
+    "page": "the child runs up the stairs of the bus to grab the front seat on the top deck again",
     "poses": {
      "child": "walk"
     }
@@ -2153,6 +2293,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Late afternoon light on the top deck; the child asleep against the grown-up's arm; the grown-up smiles",
+    "page": "Late afternoon light on the top deck; the child asleep against the grown-up's arm; the grown-up smiles",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -2192,6 +2333,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A kitchen counter with flour, butter, a jar of strawberry jam and a mixing bowl; the child and the grown-up tie on aprons",
+    "page": "A kitchen counter with flour, butter, a jar of strawberry jam and a mixing bowl; the child and the grown-up tie on aprons",
     "poses": {
      "adult": "hold",
      "child": "hold"
@@ -2205,6 +2347,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child rolls out pastry with a rolling pin, flour everywhere; the pet watches from the floor",
+    "page": "the child rolls out pastry with a rolling pin, flour everywhere; the pet watches from the floor",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -2221,6 +2364,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child spoons jam into pastry cases in a tart tin; the grown-up cuts circles with a cutter",
+    "page": "the child spoons jam into pastry cases in a tart tin; the grown-up cuts circles with a cutter",
     "poses": {
      "adult": "hold",
      "child": "hold"
@@ -2236,6 +2380,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child peers through the oven door at the tarts baking; a warm glow from the oven",
+    "page": "the child peers through the oven door at the tarts baking; a warm glow from the oven",
     "poses": {
      "child": "stand"
     },
@@ -2248,6 +2393,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "Twelve golden jam tarts cool on a rack on the kitchen table",
+    "page": "Twelve golden jam tarts cool on a rack on the kitchen table",
     "wear": {
      "child": "outfit3"
     }
@@ -2260,6 +2406,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child points at the tarts one by one, counting; the grown-up dries a bowl",
+    "page": "the child points at the tarts one by one, counting; the grown-up dries a bowl",
     "poses": {
      "adult": "stand",
      "child": "point"
@@ -2275,6 +2422,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child looks shocked at the cooling rack: there is an empty gap where one tart was",
+    "page": "the child looks shocked at the cooling rack: there is an empty gap where one tart was",
     "poses": {
      "child": "stand"
     },
@@ -2291,6 +2439,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child and the grown-up turn slowly to look at the pet, who sits very still, trying to look innocent",
+    "page": "the child and the grown-up turn slowly to look at the pet, who sits very still, trying to look innocent",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -2307,6 +2456,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "Close-up of the pet with a blob of red jam on the chin and a guilty look",
+    "page": "Close-up of the pet with a blob of red jam on the chin and a guilty look",
     "poses": {
      "pet": "stand"
     },
@@ -2323,6 +2473,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child and the grown-up sit at the table eating jam tarts and laughing; the pet licks its lips under the table",
+    "page": "the child and the grown-up sit at the table eating jam tarts and laughing; the pet licks its lips under the table",
     "poses": {
      "adult": "sit",
      "child": "sit",
@@ -2363,6 +2514,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A green park with a reedy pond; the pet runs ahead of the child and the grown-up along the path",
+    "page": "A green park with a reedy pond; the pet runs ahead of the child and the grown-up along the path",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -2376,6 +2528,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "A small green frog sits on a large lily pad in the pond; the child crouches on the bank, pointing",
+    "page": "A small green frog sits on a large lily pad in the pond; the child crouches on the bank, pointing",
     "poses": {
      "child": "point"
     }
@@ -2384,13 +2537,15 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "Close-up of the frog: big golden eyes, long folded legs, shiny green skin"
+    "desc": "Close-up of the frog: big golden eyes, long folded legs, shiny green skin",
+    "page": "Close-up of the frog: big golden eyes, long folded legs, shiny green skin"
    },
    "4": {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "The frog leaps from one lily pad to another with a little splash"
+    "desc": "The frog leaps from one lily pad to another with a little splash",
+    "page": "The frog leaps from one lily pad to another with a little splash"
    },
    "5": {
     "cast": [
@@ -2399,6 +2554,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the pet jumps into the edge of the pond after the frog, sending up a big splash",
+    "page": "the pet jumps into the edge of the pond after the frog, sending up a big splash",
     "poses": {
      "pet": "run"
     }
@@ -2410,6 +2566,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "The frog hops onto a mossy log and slips into tall reeds; the pet stands in the shallow water, confused",
+    "page": "The frog hops onto a mossy log and slips into tall reeds; the pet stands in the shallow water, confused",
     "poses": {
      "pet": "stand"
     }
@@ -2423,6 +2580,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the grown-up lifts dripping the pet out onto the grass; the child laughs",
+    "page": "the grown-up lifts dripping the pet out onto the grass; the child laughs",
     "poses": {
      "adult": "hold",
      "child": "stand",
@@ -2438,6 +2596,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the pet shakes off water in a spray of droplets; the child and the grown-up shield their faces",
+    "page": "the pet shakes off water in a spray of droplets; the child and the grown-up shield their faces",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -2451,6 +2610,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child sits very still on the bank; the frog peeks out of the reeds and hops onto a stone near them",
+    "page": "the child sits very still on the bank; the frog peeks out of the reeds and hops onto a stone near them",
     "poses": {
      "child": "sit"
     }
@@ -2463,6 +2623,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "The frog sits on a stone near the child, both looking at each other; the pet lies drying in the sun",
+    "page": "The frog sits on a stone near the child, both looking at each other; the pet lies drying in the sun",
     "poses": {
      "child": "stand",
      "pet": "lie"
@@ -2497,7 +2658,8 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "Outside a cosy house at night, trees bending in a strong wind, dark clouds rushing past the moon"
+    "desc": "Outside a cosy house at night, trees bending in a strong wind, dark clouds rushing past the moon",
+    "page": "Outside a cosy house at night, trees bending in a strong wind, dark clouds rushing past the moon"
    },
    "2": {
     "cast": [
@@ -2506,6 +2668,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Rain lashes a bedroom window; the pet peeks out from under the bed",
+    "page": "Rain lashes a bedroom window; the pet peeks out from under the bed",
     "poses": {
      "pet": "sit"
     }
@@ -2517,6 +2680,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A bright flash of lightning lights up the room; the child jumps in surprise",
+    "page": "A bright flash of lightning lights up the room; the child jumps in surprise",
     "poses": {
      "child": "cheer"
     }
@@ -2528,6 +2692,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "The room goes dark; only the child's wide eyes and a faint window light are seen",
+    "page": "The room goes dark; only the child's wide eyes and a faint window light are seen",
     "poses": {
      "child": "stand"
     }
@@ -2540,6 +2705,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the grown-up comes in with a torch, its beam lighting a friendly path across the room to the child",
+    "page": "the grown-up comes in with a torch, its beam lighting a friendly path across the room to the child",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -2549,7 +2715,8 @@ export const READERS = {
     "cast": [],
     "text": "left",
     "others": false,
-    "desc": "Candles in jars glow on a shelf; the room is warm and golden"
+    "desc": "Candles in jars glow on a shelf; the room is warm and golden",
+    "page": "Candles in jars glow on a shelf; the room is warm and golden"
    },
    "7": {
     "cast": [
@@ -2560,6 +2727,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child and the grown-up under a blanket den on the bed, lit by the torch; the pet crawls in to join them",
+    "page": "the child and the grown-up under a blanket den on the bed, lit by the torch; the pet crawls in to join them",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -2575,6 +2743,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the grown-up holds the torch under their chin to tell a story; the child listens, hugging the pet",
+    "page": "the grown-up holds the torch under their chin to tell a story; the child listens, hugging the pet",
     "poses": {
      "adult": "hold",
      "child": "hold",
@@ -2585,7 +2754,8 @@ export const READERS = {
     "cast": [],
     "text": "right",
     "others": false,
-    "desc": "The window shows the storm passing, the moon peeking out from the clouds"
+    "desc": "The window shows the storm passing, the moon peeking out from the clouds",
+    "page": "The window shows the storm passing, the moon peeking out from the clouds"
    },
    "10": {
     "cast": [
@@ -2596,6 +2766,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "The bedroom light is on again; the child and the pet are asleep in the blanket den; the grown-up smiles and switches the light off",
+    "page": "The bedroom light is on again; the child and the pet are asleep in the blanket den; the grown-up smiles and switches the light off",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -2636,6 +2807,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A sunny woodland path with tall trees and ferns; the child, the grown-up and the pet walking along",
+    "page": "A sunny woodland path with tall trees and ferns; the child, the grown-up and the pet walking along",
     "poses": {
      "adult": "walk",
      "child": "walk",
@@ -2650,6 +2822,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child points at a big fallen tree with lots of sticks around it; the grown-up nods",
+    "page": "the child points at a big fallen tree with lots of sticks around it; the grown-up nods",
     "poses": {
      "adult": "stand",
      "child": "point"
@@ -2663,6 +2836,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child and the grown-up lean long sticks against a fallen log to make a den frame",
+    "page": "the child and the grown-up lean long sticks against a fallen log to make a den frame",
     "poses": {
      "adult": "hold",
      "child": "hold"
@@ -2675,6 +2849,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the pet proudly carries a tiny twig in its mouth",
+    "page": "the pet proudly carries a tiny twig in its mouth",
     "poses": {
      "pet": "stand"
     }
@@ -2686,6 +2861,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child drapes big green ferns over the sticks; the den looks like a little green tent",
+    "page": "the child drapes big green ferns over the sticks; the den looks like a little green tent",
     "poses": {
      "child": "stand"
     }
@@ -2697,6 +2873,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child peeks out from inside the snug fern den, smiling",
+    "page": "the child peeks out from inside the snug fern den, smiling",
     "poses": {
      "child": "crouch"
     }
@@ -2710,6 +2887,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the grown-up and the child squeeze inside the den with a flask and a tin of biscuits; the pet sniffs the biscuits",
+    "page": "the grown-up and the child squeeze inside the den with a flask and a tin of biscuits; the pet sniffs the biscuits",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -2723,6 +2901,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "A robin on a branch near the den entrance; the child points at it from inside",
+    "page": "A robin on a branch near the den entrance; the child points at it from inside",
     "poses": {
      "child": "point"
     }
@@ -2734,6 +2913,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The robin pecks at a biscuit crumb on the ground just outside the den; the child holds very still",
+    "page": "The robin pecks at a biscuit crumb on the ground just outside the den; the child holds very still",
     "poses": {
      "child": "hold"
     }
@@ -2747,6 +2927,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child, the grown-up and the pet walk away along the path, looking back at the fern den; the robin sits on top of it",
+    "page": "the child, the grown-up and the pet walk away along the path, looking back at the fern den; the robin sits on top of it",
     "poses": {
      "adult": "walk",
      "child": "walk",
@@ -2786,6 +2967,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the pet lies on a cushion looking sorry for itself, holding up one paw; the child strokes the pet",
+    "page": "the pet lies on a cushion looking sorry for itself, holding up one paw; the child strokes the pet",
     "poses": {
      "child": "hold",
      "pet": "lie"
@@ -2800,6 +2982,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child gently lifts the pet into a pet carrier in the back of a car; the grown-up holds the car door",
+    "page": "the child gently lifts the pet into a pet carrier in the back of a car; the grown-up holds the car door",
     "poses": {
      "adult": "hold",
      "child": "hold",
@@ -2814,6 +2997,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A vet's waiting room with a big dog, a cat in a carrier and a rabbit with long ears; the child sits with the pet",
+    "page": "A vet's waiting room with a big dog, a cat in a carrier and a rabbit with long ears; the child sits with the pet",
     "poses": {
      "child": "sit",
      "pet": "stand"
@@ -2828,6 +3012,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "A friendly vet in green scrubs calls from a doorway; the child and the grown-up stand up with the pet",
+    "page": "A friendly vet in green scrubs calls from a doorway; the child and the grown-up stand up with the pet",
     "poses": {
      "adult": "stand",
      "child": "stand",
@@ -2842,6 +3027,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The vet gently holds the pet's paw on the examination table, looking at a tiny thorn; the child watches",
+    "page": "The vet gently holds the pet's paw on the examination table, looking at a tiny thorn; the child watches",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -2855,6 +3041,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child hugs the pet's head while the vet pulls out the thorn with tweezers",
+    "page": "the child hugs the pet's head while the vet pulls out the thorn with tweezers",
     "poses": {
      "child": "hold",
      "pet": "run"
@@ -2868,6 +3055,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "The vet gives the pet a treat; the pet wags happily; the child beams",
+    "page": "The vet gives the pet a treat; the pet wags happily; the child beams",
     "poses": {
      "child": "stand",
      "pet": "stand"
@@ -2880,6 +3068,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the pet sits on the table proudly showing a little red bandage on one paw",
+    "page": "the pet sits on the table proudly showing a little red bandage on one paw",
     "poses": {
      "pet": "sit"
     }
@@ -2892,6 +3081,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "At home, the pet rests in a cosy basket; the child sits beside it reading a book",
+    "page": "At home, the pet rests in a cosy basket; the child sits beside it reading a book",
     "poses": {
      "child": "sit",
      "pet": "lie"
@@ -2906,6 +3096,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "Morning in the garden; the pet leaps happily on the grass, bandage gone; the child and the grown-up cheer at the back door",
+    "page": "Morning in the garden; the pet leaps happily on the grass, bandage gone; the child and the grown-up cheer at the back door",
     "poses": {
      "adult": "cheer",
      "child": "cheer",
@@ -2942,6 +3133,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "Outside a leisure centre; the child carries a swim bag, the grown-up holds the door",
+    "page": "Outside a leisure centre; the child carries a swim bag, the grown-up holds the door",
     "poses": {
      "adult": "hold",
      "child": "cheer"
@@ -2957,6 +3149,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "A bright indoor swimming pool with a curly slide and a little fountain; the child stares in delight",
+    "page": "A bright indoor swimming pool with a curly slide and a little fountain; the child stares in delight",
     "poses": {
      "child": "stand"
     },
@@ -2971,6 +3164,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child in orange armbands steps down the pool steps into shallow water",
+    "page": "the child in orange armbands steps down the pool steps into shallow water",
     "poses": {
      "child": "stand"
     },
@@ -2986,6 +3180,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the grown-up in the water holds the child's hands as the child kicks, splashing water everywhere",
+    "page": "the grown-up in the water holds the child's hands as the child kicks, splashing water everywhere",
     "poses": {
      "adult": "hold",
      "child": "hold"
@@ -3002,6 +3197,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child zooms off the end of the slide into the water with a splash",
+    "page": "the child zooms off the end of the slide into the water with a splash",
     "poses": {
      "child": "cheer"
     },
@@ -3017,6 +3213,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child takes off one armband, looking determined; the grown-up stands ready a little way off",
+    "page": "the child takes off one armband, looking determined; the grown-up stands ready a little way off",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -3034,6 +3231,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "the child swims a few strokes towards the grown-up, chin up, kicking hard",
+    "page": "the child swims a few strokes towards the grown-up, chin up, kicking hard",
     "poses": {
      "adult": "stand",
      "child": "cheer"
@@ -3051,6 +3249,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "the child reaches the grown-up's arms; both are cheering",
+    "page": "the child reaches the grown-up's arms; both are cheering",
     "poses": {
      "adult": "stand",
      "child": "stand"
@@ -3065,6 +3264,7 @@ export const READERS = {
     "text": "right",
     "others": false,
     "desc": "A smiling lifeguard on a tall chair gives a thumbs up",
+    "page": "A smiling lifeguard on a tall chair gives a thumbs up",
     "wear": {
      "child": "outfit3"
     }
@@ -3077,6 +3277,7 @@ export const READERS = {
     "text": "left",
     "others": false,
     "desc": "In the leisure centre café, the child with damp hair eats chips next to the grown-up, holding up a swimming certificate",
+    "page": "In the leisure centre café, the child with damp hair eats chips next to the grown-up, holding up a swimming certificate",
     "poses": {
      "adult": "cheer",
      "child": "stand"
