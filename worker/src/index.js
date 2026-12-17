@@ -1,4 +1,4 @@
-import { STORIES, WHO, WHERE, WIDE_POSES, characterPrompt, standinPrompt, villainPrompt, scenePrompt, setPrompt, posePrompt, PEOPLE_POSES, PET_POSES, propPrompt, groupPrompt, setCheckPrompt, groupCheckPrompt, pageCheckPrompt } from "./stories.js";
+import { STORIES, WHO, WHERE, WIDE_POSES, characterPrompt, standinPrompt, villainPrompt, scenePrompt, setPrompt, posePrompt, PEOPLE_POSES, PET_POSES, propPrompt, groupPrompt, setCheckPrompt, groupCheckPrompt, pageCheckPrompt, spotsPrompt } from "./stories.js";
 import { PKG_RE, luluEnv, luluReady, printProducts, quote } from "./lulu.js";
 import { productFor, shippingFrom, enqueue, servePrintFile, runPrintQueue, testPdf } from "./printing.js";
 import { retention, keepPage, deleteAt, sampleReminder } from "./retention.js";
@@ -384,6 +384,13 @@ async function artAllowed(env, body) {
   const art = String(body.draft || ""), artMeta = ID_RE.test(art) && (env.ART_DRAFTS || "").split(",").map(x => x.trim()).includes(art) ? await getMeta(env, art) : null;
   return !!(artMeta && typeof body.token === "string" && timingSafeEqual(await sha256(body.token), artMeta.tokenHash));
 }
+// Works out where each cut-out goes on a scene and keeps it beside the scene (sets/<story>/s<n>.spots.json).
+async function saveSpots(env, name, n, img) {
+  const a = await checkPicture(env, [img], spotsPrompt(name, n)), spots = {};
+  Object.keys(a || {}).forEach(k => { const b = a[k]; if (Array.isArray(b) && b.length === 4 && b.every(Number.isFinite) && b[2] > b[0] && b[3] > b[1]) spots[k] = b.map(Math.round); });
+  await env.BUCKET.put("sets/" + name + "/s" + n + ".spots.json", JSON.stringify(spots), { httpMetadata: { contentType: "application/json" } });
+  return spots;
+}
 // Reference images for a Learn to Read set: the book's props it shows, then the scene it should look like (stories.js setRefsText).
 async function setRefs(env, name, sc) {
   const refs = [];
@@ -662,6 +669,21 @@ async function handle(req, env) {
     try { return J({ check: await checkPicture(env, [{ bytes: bin.buffer, type: "image/jpeg" }], pageCheckPrompt(body.story, n, body.words)) }); }
     catch (e) { return E(502, "Check failed: " + e.message); }
   }
+  // Where the cut-outs go on a scene (see spotsPrompt): GET is public; POST (art drafts) works them out again without repainting.
+  const sp = /^\/api\/sets\/([a-z0-9-]{2,24})\/s(\d{1,2})\/spots$/.exec(path);
+  if (sp && m === "GET") {
+    const o = await env.BUCKET.get("sets/" + sp[1] + "/s" + sp[2] + ".spots.json");
+    return new Response(o ? o.body : "{}", { headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=300" } });
+  }
+  if (sp && m === "POST") {
+    const body = await req.json().catch(() => ({}));
+    if (!(await artAllowed(env, body))) return E(403, "Not allowed");
+    const story = STORIES[sp[1]];
+    if (!story || story.brand !== "FLR" || !story.scenes[sp[2]]) return E(404, "Unknown scene.");
+    const img = await loadImage(env, "sets/" + sp[1] + "/s" + sp[2] + ".png");
+    if (!img) return E(409, "Paint the scene first.");
+    try { return J({ spots: await saveSpots(env, sp[1], sp[2], img) }); } catch (e) { return E(502, "Spots failed: " + e.message); }
+  }
   let st = /^\/api\/sets\/([a-z0-9-]{2,24})\/(s\d{1,2}|c-[a-z]{2,12}|prop-[a-z]{2,12}|pose-[a-z]{2,12}-[a-z0-9]{2,12}-[a-z]{2,12})$/.exec(path);
   if (st && m === "GET") return serveSet(env, req, "sets/" + st[1] + "/" + st[2], url.searchParams.get("w") === "web");
   if (st && m === "POST") {
@@ -680,11 +702,11 @@ async function handle(req, env) {
       if (!story || story.brand !== "FLR" || !(story.props || {})[slot.slice(5)]) return E(404, "Unknown prop.");
       text = propPrompt(name, slot.slice(5)); aspect = "4:3";
     } else if (slot.startsWith("pose-group-")) {
-      const story = STORIES[name], gid = slot.split("-")[2];
-      if (!story || story.brand !== "FLR" || !(story.groups || {})[gid]) return E(404, "Unknown group.");
+      const story = STORIES[name], [, , gid, gpose] = slot.split("-"), grp = story && (story.groups || {})[gid];
+      if (!story || story.brand !== "FLR" || !grp || !(gpose === "in" || (grp.poses || {})[gpose])) return E(404, "Unknown group.");
       const r = await groupRefs(env, name, story.groups[gid], role => "sets/example/c-" + role + ".png");
       if (r.missing) return E(409, "Draw " + r.missing + " first.");
-      text = groupPrompt(name, gid); aspect = "4:3"; refs = r.refs; checkText = groupCheckPrompt(name, gid);
+      text = groupPrompt(name, gid, gpose); aspect = "4:3"; refs = r.refs; checkText = groupCheckPrompt(name, gid, gpose);
     } else {
       // Our example family lives in sets/example; a pose in a book's own outfit (outfit3… differ from book to book)
       // lives with that book's scenes, in sets/<story>. Every Learn to Read story shares one style and the usual costumes.
@@ -710,7 +732,9 @@ async function handle(req, env) {
     const key = "sets/" + name + "/" + slot;
     await env.BUCKET.put(key + ".png", out.bytes, { httpMetadata: { contentType: out.type }, customMetadata: { engine: out.engine, size: out.size || "1K" } });
     await env.BUCKET.delete(key + ".web.webp");
-    return J({ ok: true, key, engine: out.engine, size: out.size || "1K", check });
+    let spots = null;
+    if (slot[0] === "s" && out.engine !== "mock") spots = await saveSpots(env, name, slot.slice(1), out).catch(e => ({ error: e.message }));
+    return J({ ok: true, key, engine: out.engine, size: out.size || "1K", check, spots });
   }
 
   // Create a draft.
@@ -914,7 +938,7 @@ async function handle(req, env) {
       story = STORIES[body.story];
       if (!story || story.brand !== "FLR") return E(400, "Unknown story.");
       const [, role, outfit, pose] = slot.split("-"), isPet = role === "pet";
-      if (role === "group") { if (!(story.groups || {})[outfit]) return E(400, "Unknown pose."); }  // the family together in the book's boat (pose-group-<g>-in)
+      if (role === "group") { const grp = (story.groups || {})[outfit]; if (!grp || !(pose === "in" || (grp.poses || {})[pose])) return E(400, "Unknown pose."); }  // the family together in the book's boat (pose-group-<g>-in)
       else if (!story.roles[role] || !(isPet ? PET_POSES : PEOPLE_POSES)[pose] || !(outfit === "costume" || story.roles[role][outfit])) return E(400, "Unknown pose.");
       if (body.who && !WHO.includes(body.who)) return E(400, "Unknown person.");
       poseParts = { role, outfit, pose, isPet };
@@ -980,7 +1004,7 @@ async function handle(req, env) {
       if (role === "group") {
         const r = await groupRefs(env, body.story, story.groups[outfit], who => "toon/" + id + "/c-" + who + ".png");
         if (r.missing) { await release(false); return E(409, "Draw " + (story.roles[r.missing] ? story.roles[r.missing].name : r.missing) + " first."); }
-        try { out = (await drawChecked(env, r.refs, groupPrompt(body.story, outfit), "4:3", null, groupCheckPrompt(body.story, outfit), 2)).out; }
+        try { out = (await drawChecked(env, r.refs, groupPrompt(body.story, outfit, pose), "4:3", null, groupCheckPrompt(body.story, outfit, pose), 2)).out; }
         catch (e) { console.error("group failed", id, slot, e.message); await release(false); return E(502, "We couldn't draw this one. Please try again."); }
       } else {
       const ref = await loadImage(env, "toon/" + id + "/c-" + role + ".png");
