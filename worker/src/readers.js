@@ -1423,10 +1423,10 @@ export const READERS = {
     "must": [
      "a small wooden jetty at the water's edge",
      "open lake water in the bottom left, with no boat on it",
-     "no boat anywhere",
-     "no jetty or pier anywhere"
+     "no boat anywhere"
     ],
     "group": "dry",
+    "gpose": "ready",
     "poses": {}
    },
    "2": {
@@ -1470,6 +1470,7 @@ export const READERS = {
     "like": 1,
     "away": true,
     "group": "dry",
+    "gpose": "ready",
     "poses": {}
    },
    "4": {
@@ -1480,12 +1481,12 @@ export const READERS = {
     ],
     "text": "left",
     "others": false,
-    "desc": "The same calm lake. On the left half of the water, ONE brown mother duck swims at the front, followed by exactly six small fluffy yellow ducklings in a single line behind her: seven birds in total and no other birds anywhere. No boat anywhere",
+    "desc": "The same calm lake. On the right half of the picture, in the middle distance, ONE brown mother duck swims at the front, followed by exactly six small fluffy yellow ducklings in a single line behind her, all large enough to see clearly: seven birds in total and no other birds anywhere. The lower foreground is open water. No boat anywhere. No jetty or pier anywhere",
     "ground": "open lake water with ripples, and no boat on it",
-    "page": "Everyone in the red boat watches a mother duck and six ducklings paddle past in a line",
+    "page": "Everyone in the red boat watches a mother duck and six ducklings paddle past in a line; the child points at them",
     "must": [
      "only ONE mother duck",
-     "exactly six ducklings in ONE single line behind her, on the left half",
+     "exactly six ducklings in ONE single line behind her, in the right half, clearly visible",
      "no other birds",
      "no boat anywhere",
      "no jetty or pier anywhere"
@@ -1493,6 +1494,7 @@ export const READERS = {
     "like": 1,
     "away": true,
     "group": "dry",
+    "gpose": "point",
     "poses": {}
    },
    "5": {
@@ -1503,11 +1505,11 @@ export const READERS = {
     ],
     "text": "right",
     "others": false,
-    "desc": "The same calm lake, one continuous view of water from edge to edge with the far shore and hills running straight across the whole picture. At about 55% across, a shiny silver fish leaps right out of the water with a little splash and rings of ripples. No boat anywhere",
+    "desc": "The same calm lake, one continuous view of water from edge to edge with the far shore and hills running straight across the whole picture. At about 45% across, in the middle of the water, a big shiny silver fish leaps right out of the water with a splash and rings of ripples, large and clear. No boat anywhere. No jetty or pier anywhere",
     "ground": "open lake water with ripples, and no boat on it",
-    "page": "Everyone in the red boat sees a silver fish leap out of the water close by; the pet stares at it",
+    "page": "Everyone in the red boat sees a silver fish leap out of the water close by; the child points and the pet stares at it",
     "must": [
-     "a silver fish leaping out of the water, near the middle",
+     "a big silver fish leaping out of the water, near the middle, clearly visible",
      "one continuous view: the shore line and hills line up across the middle with no seam",
      "no boat anywhere",
      "no jetty or pier anywhere"
@@ -1515,6 +1517,7 @@ export const READERS = {
     "like": 1,
     "away": true,
     "group": "dry",
+    "gpose": "point",
     "poses": {}
    },
    "6": {
@@ -1525,9 +1528,9 @@ export const READERS = {
     ],
     "text": "left",
     "others": false,
-    "desc": "The same lake as grey clouds roll in and rain starts to fall: raindrops make little rings all over the water, the hills look misty. No boat anywhere, nothing on the shore",
+    "desc": "The same lake as grey clouds roll in and rain starts to fall: raindrops make little rings all over the water, the hills look misty. No boat anywhere, nothing on the shore. No jetty or pier anywhere",
     "ground": "open lake water dotted with raindrops, and no boat on it",
-    "page": "Rain starts falling on the lake; everyone is in the red boat, and the child now has the yellow raincoat on",
+    "page": "Rain starts falling on the lake; everyone is in the red boat, and the child and the grown-up now have their raincoats on",
     "must": [
      "rain falling, with raindrop rings on the water",
      "grey clouds",
@@ -1547,9 +1550,9 @@ export const READERS = {
     ],
     "text": "right",
     "others": false,
-    "desc": "The same lake in heavy rain: lines of rain falling, splashes and rings all over the water, grey sky, the hills misty. No boat anywhere",
+    "desc": "The same lake in heavy rain: lines of rain falling, splashes and rings all over the water, grey sky, the hills misty. No boat anywhere. No jetty or pier anywhere",
     "ground": "open lake water splashed by heavy rain, and no boat on it",
-    "page": "In the red boat in the rain, the pet sits soaking wet and grumpy while the others smile",
+    "page": "In the red boat in the rain, the pet sits soaking wet and grumpy while the others smile in their raincoats",
     "must": [
      "heavy rain falling",
      "no boat anywhere",
@@ -1568,11 +1571,12 @@ export const READERS = {
     ],
     "text": "left",
     "others": false,
-    "desc": "The same lake in the rain, near the grassy shore. A big round grey rock sticks up out of the water at about 42% across, in the lower half of the picture, with a splash of water against it. No jetty or pier anywhere. No boat anywhere",
-    "ground": "open lake water in the rain, and no boat on it",
-    "page": "In the rain, the red boat with everyone in it bumps into a big grey rock near the shore; everyone wobbles",
+    "desc": "The same lake in the rain, out on open water. A big round grey rock sticks up out of the water at about 52% across, in the lower middle of the picture, with water all around it and a splash against it. Open water fills the whole bottom of the picture on both sides of the rock, right to the bottom edge: no grass, bank or sand in the foreground. No boat anywhere. No jetty or pier anywhere",
+    "ground": "open lake water in the rain, reaching the bottom edge, with no boat on it",
+    "page": "In the rain, out on the water, the red boat with everyone in it bumps into a big grey rock sticking out of the lake; everyone wobbles",
     "must": [
-     "a big grey rock sticking out of the water near the middle",
+     "a big grey rock sticking out of the water in the lower middle",
+     "open water all around the rock and across the whole bottom of the picture",
      "rain falling",
      "no boat anywhere",
      "no jetty or pier anywhere"
@@ -1580,6 +1584,7 @@ export const READERS = {
     "like": 1,
     "away": true,
     "group": "rain",
+    "gpose": "wobble",
     "poses": {}
    },
    "9": {
@@ -1592,16 +1597,16 @@ export const READERS = {
     "others": false,
     "desc": "The same lake near the grassy shore in light rain, the big grey rock a little way behind on the right. No jetty or pier anywhere. No boat anywhere",
     "ground": "open lake water in light rain, and no boat on it",
-    "page": "In the light rain, everyone is still in the red boat; the child checks its side and everyone smiles",
+    "page": "In the light rain, everyone is still in the red boat; the child leans over to check its side and everyone smiles",
     "must": [
      "light rain",
-     "the same lake and hills as the other page",
      "no boat anywhere",
      "no jetty or pier anywhere"
     ],
     "like": 1,
     "away": true,
     "group": "rain",
+    "gpose": "look",
     "poses": {}
    },
    "10": {
@@ -1610,18 +1615,21 @@ export const READERS = {
      "child",
      "pet"
     ],
-    "text": "right",
+    "text": "left",
     "others": false,
-    "desc": "EXACTLY the same view as the other page of this book, from the same spot: the same lake, hills, trees and the same small wooden jetty in the same place on the left. The only changes: the rain has just stopped, the grass and jetty are wet and shiny, the sun is coming out and a rainbow arches over the hills. No boat anywhere",
-    "ground": "open, calm lake water with gentle ripples and no boat on it",
-    "page": "Back at the same wooden jetty as on the first page, everyone sits in the red boat dripping and laughing; the rain stops and the sun comes out",
+    "desc": "The same lake as the rain stops and the sun comes out, a rainbow over the hills. The same small wooden jetty as on the first page runs out from the grassy bank on the far right into the water, with open water just to its left where a boat can tie up. No boat anywhere",
+    "ground": "open, calm lake water right beside the jetty, with no boat on it",
+    "page": "The red boat with everyone in it is back right beside the same wooden jetty as on the first page; they are dripping and laughing as the rain stops and the sun comes out",
     "must": [
-     "the same view and the same jetty in the same place as the other page",
+     "the small wooden jetty on the right half, running into the water",
+     "open water right beside the jetty",
      "a rainbow and the sun coming out",
      "no boat anywhere"
     ],
     "like": 1,
+    "away": true,
     "group": "rain",
+    "gpose": "laugh",
     "poses": {}
    }
   },
@@ -1636,7 +1644,11 @@ export const READERS = {
      "child",
      "pet"
     ],
-    "how": "all three sit together in the red rowing boat, seen side-on with its front pointing right: the grown-up sits on the middle seat facing left, holding both oars; the child kneels at the front, leaning over the side and looking down at the water; the pet sits at the back with its head up. Only the boat and the three of them, the bottom of the boat flat as if floating on water"
+    "how": "all three sit together in the red rowing boat, seen side-on with its front pointing right: the grown-up sits on the middle seat facing left, pulling on both oars; the child kneels at the front, leaning over the side and looking down into the water; the pet sits at the back with its head up. Only the boat and the three of them, the bottom of the boat flat as if floating on water",
+    "poses": {
+     "ready": "all three sit together in the red rowing boat, seen side-on with its front pointing right: the grown-up sits on the middle seat holding both oars, smiling; the child sits at the front, smiling and waving; the pet sits at the back, tail up, happy. Only the boat and the three of them, the bottom of the boat flat as if floating on water",
+     "point": "all three sit together in the red rowing boat, seen side-on with its front pointing right: the child kneels at the front, pointing excitedly out to the right; the grown-up on the middle seat holds the oars and looks where the child points, delighted; the pet at the back stares the same way, ears up. Only the boat and the three of them, the bottom of the boat flat as if floating on water"
+    }
    },
    "rain": {
     "prop": "boat",
@@ -1647,10 +1659,15 @@ export const READERS = {
     ],
     "wear": {
      "child": "a yellow raincoat over the usual clothes",
-     "adult": "+with rain-soaked hair",
+     "adult": "a navy blue raincoat over the usual clothes",
      "pet": "+soaking wet, fur flattened and dripping, looking grumpy"
     },
-    "how": "all three sit together in the red rowing boat in the rain, seen side-on with its front pointing right: the grown-up sits on the middle seat holding both oars; the child sits at the front in a yellow raincoat, smiling; the pet sits at the back, soaking wet and grumpy. Only the boat and the three of them, the bottom of the boat flat as if floating on water"
+    "how": "all three sit together in the red rowing boat in the rain, seen side-on with its front pointing right: the grown-up sits on the middle seat in a navy blue raincoat, rowing; the child sits at the front in a yellow raincoat, smiling; the pet sits at the back, soaking wet and grumpy. Only the boat and the three of them, the bottom of the boat flat as if floating on water",
+    "poses": {
+     "wobble": "all three in the red rowing boat, seen side-on with its front pointing right, the boat tipping a little to one side as it bumps something: the grown-up in a navy blue raincoat and the child in a yellow raincoat grab the sides with wide, surprised eyes; the soaking wet pet braces its paws. Only the boat and the three of them, the bottom of the boat flat as if floating on water",
+     "look": "all three in the red rowing boat, seen side-on with its front pointing right: the child in a yellow raincoat leans over the side of the boat to check it, then smiles; the grown-up in a navy blue raincoat and the soaking wet pet lean to look too, both smiling. Only the boat and the three of them, the bottom of the boat flat as if floating on water",
+     "laugh": "all three in the red rowing boat, seen side-on with its front pointing right: the grown-up in a navy blue raincoat and the child in a yellow raincoat, both dripping wet, laugh together with arms up; the soaking wet pet shakes itself and looks happy. Only the boat and the three of them, the bottom of the boat flat as if floating on water"
+    }
    }
   }
  },
