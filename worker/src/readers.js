@@ -19,8 +19,9 @@ export const READERS = {
     "name": "the grown-up",
     "costume": "a green jumper, dark trousers and comfortable brown shoes",
     "standin": "a friendly, smiling grown-up in their thirties with short dark hair",
-    "outfit3": "+holding a big floppy yellow rain hat in both hands, about to put it on",
-    "outfit4": "+with brown mud splashed up their trousers and shoes"
+    "outfit3": "+wearing a navy blue raincoat, holding a big floppy yellow rain hat in both hands, about to put it on",
+    "outfit4": "+wearing a navy blue raincoat with the hood down",
+    "outfit5": "+with brown mud splashed up their trousers and shoes"
    },
    "pet": {
     "name": "the pet",
@@ -100,7 +101,8 @@ export const READERS = {
      "pet": "run"
     },
     "wear": {
-     "child": "outfit3"
+     "child": "outfit3",
+     "adult": "outfit4"
     }
    },
    "5": {
@@ -193,7 +195,7 @@ export const READERS = {
     },
     "wear": {
      "child": "outfit4",
-     "adult": "outfit4",
+     "adult": "outfit5",
      "pet": "outfit4"
     }
    }
