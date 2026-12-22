@@ -283,7 +283,7 @@ export function setPrompt(story, n) {
       : "None of the family is in this picture. ") +
     "Do draw the place and everything the scene needs around them: the objects they use or look at, the weather, the light and the mood. " +
     (sc.others ? "Other people or animals the scene mentions (not the family) may appear, small and in the background. " : "No people and no animals at all, unless an animal is part of the scene itself and is not the family's pet. ") +
-    "Words will be laid over the " + sc.text + " side later, so the " + sc.text + " side should simply be a quieter part of the same view (more sky, grass, floor or wall, with fewer details), continuing naturally with the same light and colours: never a blank, white, faded or separate area. " +
+    "Words will be printed over the outer third of the " + sc.text + " side later, covering it. So everything the scene names (animals, objects, the action) must be drawn whole on the " + zone + " two thirds, well clear of that outer third, and the " + sc.text + " side should simply be a quieter part of the same view (more sky, grass, floor or wall, with fewer details), continuing naturally with the same light and colours: never a blank, white, faded or separate area. " +
     (sc.ground ? "On the " + zone + " side, the bottom 45% is where the characters will stand, and it is " + sc.ground + ", reaching the bottom edge, with nothing standing on it. "
       : "On the " + zone + " side, keep the bottom 45% open: a clear, fairly flat stretch of floor, grass, sand or ground in the foreground, with nothing standing on it, where the characters will stand. ") +
     "Eye level is a small child's, looking straight on. Style: " + s.style + ". No text, letters or speech bubbles." + setRefsText(s, sc);
@@ -309,14 +309,16 @@ export function propPrompt(story, name) {
 // A group cut-out: several of the family together inside a prop (all three sitting in the red boat), on flat magenta,
 // for pages where they are in or on something a standing cut-out can't show. The images are, in order: each person's
 // drawing (c-<role>, in the order of g.who), then the prop. Each person's clothes on these pages are given in g.wear.
-export function groupPrompt(story, gid) {
-  const s = STORIES[story], g = s.groups[gid], n = g.who.length;
+// A group's pose: "in" is its main picture (g.how); g.poses holds the others (leaning over to look, wobbling...), so pages vary.
+export const groupHow = (g, pose) => (pose && pose !== "in" && g.poses && g.poses[pose]) || g.how;
+export function groupPrompt(story, gid, pose) {
+  const s = STORIES[story], g = s.groups[gid], n = g.who.length, how = groupHow(g, pose);
   const people = g.who.map((role, i) => {
     const r = s.roles[role], w = g.wear && g.wear[role], extra = w && w[0] === "+" ? w.slice(1) : null;
     return "IMAGE " + (i + 1) + " is " + r.name + (w && !extra ? ", wearing " + w + (/over the usual/.test(w) ? "" : " instead of their usual clothes") : extra ? ", " + extra : ", in exactly the same clothes");
   });
   return people.join("; ") + ". IMAGE " + (n + 1) + " shows " + s.props[g.prop] + ". " +
-    "Draw ONE picture with all " + n + " of them together: " + g.how + ". The " + g.prop + " must look exactly like IMAGE " + (n + 1) + " (the same shape, colours and details). " +
+    "Draw ONE picture with all " + n + " of them together: " + how + ". Everyone is dressed exactly as said above. The " + g.prop + " must look exactly like IMAGE " + (n + 1) + " (the same shape, colours and details). " +
     "Copy every character exactly from their image: the same face, hair, skin tone, age, body shape, fur colours and markings. Each one appears once; nobody else. " +
     "Background: " + KEY_COLOUR + ": no water, sky, ground or splashes around them. Do not use any magenta or purple on the characters, their clothes or the " + g.prop + ". " +
     "The whole group is in frame with a clear gap of magenta all round it; nothing touches the edges. Style: " + s.style + ". No text or letters.";
@@ -333,24 +335,41 @@ export function setCheckPrompt(story, n) {
     (sc.like && sc.away ? "IMAGE " + (props.length + 2) + " is another page of the same book: IMAGE 1 should look like the same lake (same kind of water, hills and colours) but seen from a DIFFERENT spot, so it must NOT be a near copy of IMAGE " + (props.length + 2) + "'s layout, and must not copy its jetty or foreground. "
       : sc.like ? "IMAGE " + (props.length + 2) + " is another page of the same book: IMAGE 1 should clearly be the same place (same kind of water, hills and colours). " : "") +
     (sc.cast.length ? "The family is added later, so IMAGE 1 must have NO people at all" + (sc.others ? " (except small background figures the scene mentions)" : "") + ", and no dog, cat or other pet. " : "") +
+    "The words of the page will cover the outer third of the " + sc.text + " side, so every thing it MUST show has to be whole and clearly visible outside that third; anything partly or wholly in it counts as missing. " +
     "Also check it is one continuous picture with no seam, panel line or fold down the middle, and has no words or letters. " +
     "Reply with JSON only: {\"ok\":true,\"missing\":[\"each thing from the list that is missing or wrong, in a few words\"],\"why\":\"a few words\"}";
 }
 
-export function groupCheckPrompt(story, gid) {
+export function groupCheckPrompt(story, gid, pose) {
   const s = STORIES[story], g = s.groups[gid], n = g.who.length;
+  const dress = g.who.map(r => { const w = g.wear && g.wear[r]; return s.roles[r].name + (w ? (w[0] === "+" ? " " + w.slice(1) : " wearing " + w) : " in their usual clothes"); }).join("; ");
   return "You are checking a cut-out picture for a children's picture book. IMAGE 1 is the new picture. The next " + n + " images are the characters (" +
-    g.who.map(r => s.roles[r].name).join(", ") + ") and the last image is the " + g.prop + ". IMAGE 1 should show: " + g.how + ". " +
+    g.who.map(r => s.roles[r].name).join(", ") + ") and the last image is the " + g.prop + ". IMAGE 1 should show: " + groupHow(g, pose) + ". They should be dressed: " + dress + ". " +
     "Check: every one of the " + n + " characters is there exactly once and looks like their image; they are in or on the " + g.prop + " as described; the " + g.prop +
-    " is clearly the same one as in its image (colour and shape); there is no extra person or animal; the background is flat magenta. " +
+    " is clearly the same one as in its image (colour and shape); each is dressed as said; there is no extra person or animal; the background is flat magenta. " +
     "Reply with JSON only: {\"ok\":true,\"missing\":[\"each problem in a few words\"],\"why\":\"a few words\"}";
+}
+
+// Where each cut-out goes on a set (the site places them there): one box per figure, from an AI that answers in words.
+export const FIG_HEIGHT = { adult: 0.74, child: 0.56, pet: 0.3, group: 0.5 };
+export function spotsPrompt(story, n) {
+  const s = STORIES[story], sc = s.scenes[n], zone = sc.text === "left" ? "right" : "left";
+  const figs = [];
+  if (sc.group) figs.push("\"group\" = " + s.groups[sc.group].who.map(r => s.roles[r].name).join(", ") + " together in the " + s.groups[sc.group].prop + " (" + groupHow(s.groups[sc.group], sc.gpose) + "), about " + Math.round(FIG_HEIGHT.group * 100) + "% of the picture's height and 1.3 times as wide as tall");
+  else Object.keys(sc.poses || {}).forEach(r => figs.push("\"" + r + "\" = " + s.roles[r].name + ", " + (sc.poses[r] || "standing") + ", about " + Math.round(FIG_HEIGHT[r] * 100) + "% of the picture's height"));
+  return "IMAGE 1 is the background of a children's picture book page. The finished page will show: " + (sc.page || sc.desc) + ". We will add these cut-outs: " + figs.join("; ") + ". " +
+    "The words will cover the outer 36% of the " + sc.text + " side, so every box must be on the " + zone + " side, outside that area. " +
+    "For each cut-out choose the box where it belongs: on the right surface for what the page says (a boat floats ON WATER, its bottom just below the waterline, never on grass or sand; people stand on ground, a floor or the jetty where the page says; someone 'at the dock' is right beside the jetty), " +
+    "with its bottom edge where it touches that surface, at a sensible size for its distance, not covering anything the page names (animals, a rock, a fish, ducks), and not overlapping each other. " +
+    "Reply with JSON only: {\"<key>\": [ymin, xmin, ymax, xmax]} with whole numbers from 0 to 1000, relative to the picture's height (y) and width (x).";
 }
 
 // The finished, layered page (set plus the family's cut-outs) checked against the words a child will read on it.
 export function pageCheckPrompt(story, n, words) {
   const s = STORIES[story], sc = s.scenes[n];
   return "You are checking a finished page of a children's early-reader book before it is printed. IMAGE 1 is the picture. The words on the page are: \"" + String(words || "").slice(0, 300) +
-    "\". The picture should show: " + (sc.page || sc.desc) + ". " +
+    "\", printed on a cream panel over the outer third of the " + sc.text + " side. The picture should show: " + (sc.page || sc.desc) + ". " +
+    "Everything the words name must be clearly visible OUTSIDE the words panel, not hidden or faded behind it. Characters must stand or float on a sensible surface (a boat on water, not on grass). Everyone must be dressed for the weather shown (in rain, every person wears a coat or raincoat). " +
     "A child reading must be able to see in the picture everything the words say: who is there, where they are (for example IN the boat, not on land), what they are doing and the things named. " +
     "Reply with JSON only: {\"ok\":true,\"missing\":[\"each thing the words or description say that the picture does not show, in a few words\"],\"why\":\"a few words\"}";
 }

@@ -205,6 +205,10 @@ console.log("all passed");
   for (const role of ["adult", "child", "pet"]) await env.BUCKET.put("sets/example/c-" + role + ".png", new Uint8Array(300));
   r = await paint("pose-group-dry-in"); assert.equal(r.status, 200, await r.clone().text());
   r = await paint("pose-group-wet-in"); assert.equal(r.status, 404);
+  r = await paint("pose-group-rain-wobble"); assert.equal(r.status, 200, "a group's extra pose");
+  r = await paint("pose-group-rain-dance"); assert.equal(r.status, 404, "a pose the group doesn't have");
+  r = await api("/api/sets/s3-boat/s8/spots"); assert.equal(r.status, 200); assert.deepEqual(await r.json(), {}, "no spots until worked out");
+  r = await api("/api/sets/s3-boat/s8/spots", { method: "POST", body: JSON.stringify({ draft: art, token: "nope" }) }); assert.equal(r.status, 403);
   r = await api("/api/setcheck", { method: "POST", body: JSON.stringify({ draft: art, token: "nope", story: "s3-boat", n: 1, image: "AA" }) }); assert.equal(r.status, 403);
   console.log("ok  Learn to Read sets: boat prop, scenes that keep it and the place, family-in-the-boat cut-out");
 }
